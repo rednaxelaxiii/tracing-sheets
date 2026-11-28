@@ -1,0 +1,3893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Shane’s Tracing &amp; Coloring Sheets</title>
+  <style>
+/* Shane's Tracing Sheets — Screen UI + Exact Print-to-PDF Styles */
+
+:root {
+  --bg: #f1f5f9;
+  --panel: #ffffff;
+  --border: #dbe3ec;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: #eff6ff;
+  --green: #15803d;
+  --green-soft: #f0fdf4;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== APP SHELL ==================== */
+.app-layout {
+  display: grid;
+  grid-template-columns: 370px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 20px 18px 32px;
+  overflow-y: auto;
+  max-height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  border: 1.5px solid #bfdbfe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  font-size: 18px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.brand p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Print Action Card at top of sidebar */
+.action-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.pack-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--muted);
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.pack-summary strong {
+  color: var(--text);
+}
+
+/* Form sections */
+.section {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.preset-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.preset-btn:hover {
+  border-color: #93c5fd;
+  background: #f8fafc;
+}
+
+.preset-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.preset-btn .preset-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.preset-btn .preset-desc {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.pdf-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pdf-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1.5px solid #bbf7d0;
+  background: var(--green-soft);
+  color: var(--green);
+  text-decoration: none;
+  font-size: 12.8px;
+  font-weight: 700;
+  transition: background 0.12s ease;
+}
+
+.pdf-link:hover {
+  background: #dcfce7;
+}
+
+.pdf-link::after {
+  content: "PDF ↗";
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+.field {
+  margin-bottom: 11px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: var(--text);
+}
+
+.field .hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--text);
+  background: #ffffff;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.1s ease;
+}
+
+.chip.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.mini-btn {
+  padding: 6px 0;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: center;
+}
+
+.mini-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.link-btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  background: var(--primary-soft);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.stepper button {
+  width: 32px;
+  height: 30px;
+  border: none;
+  background: #f8fafc;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.stepper button:hover {
+  background: #e2e8f0;
+}
+
+.stepper span {
+  min-width: 30px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+/* ==================== PREVIEW CANVAS ==================== */
+.preview-area {
+  padding: 24px 28px 60px;
+  overflow-y: auto;
+}
+
+.preview-topbar {
+  max-width: 820px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.preview-topbar h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.preview-badge {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--green-soft);
+  border: 1px solid #bbf7d0;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.sheets-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.sheet-wrapper {
+  width: 100%;
+  max-width: 780px;
+}
+
+.sheet-caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 4px 6px;
+}
+
+.sheet {
+  width: 100%;
+  aspect-ratio: 8.5 / 11;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheet.a4 {
+  aspect-ratio: 210 / 297;
+}
+
+.sheet-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.empty-state {
+  max-width: 520px;
+  margin: 60px auto;
+  text-align: center;
+  background: #ffffff;
+  border: 1.5px dashed var(--border);
+  border-radius: 16px;
+  padding: 36px 24px;
+  color: var(--muted);
+}
+
+/* ==================== PARENT QUICK GUIDE SHEET ==================== */
+.guide-sheet {
+  width: 100%;
+  height: 100%;
+  padding: 28px 30px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2.5px solid #2563eb;
+}
+
+.guide-sheet.bw-mode .guide-header {
+  border-bottom-color: #18181b;
+}
+
+.guide-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #2563eb;
+  margin-bottom: 4px;
+}
+
+.guide-sheet.bw-mode .guide-eyebrow {
+  color: #3f3f46;
+}
+
+.guide-header h1 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.guide-hero-art {
+  width: 132px;
+  height: 90px;
+  flex-shrink: 0;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.guide-box {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #f8fafc;
+}
+
+.guide-box.guide-lefty {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.guide-sheet.bw-mode .guide-box,
+.guide-sheet.bw-mode .guide-box.guide-lefty {
+  background: #ffffff;
+  border-color: #71717a;
+}
+
+.guide-box h2 {
+  margin: 0 0 7px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.guide-box ul {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 11.5px;
+  line-height: 1.46;
+}
+
+.guide-box li {
+  margin-bottom: 5px;
+}
+
+.guide-box p {
+  margin: 0;
+  font-size: 11.8px;
+  line-height: 1.48;
+}
+
+.guide-section-title {
+  margin: 12px 0 7px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #334155;
+}
+
+.guide-levels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.guide-level-card {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 11px;
+  padding: 9px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.guide-level-svg {
+  width: 82px;
+  height: 82px;
+  display: block;
+  margin: 0 auto 6px;
+}
+
+.guide-level-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.guide-level-desc {
+  font-size: 10.3px;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.guide-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+/* ==================== MOBILE / NARROW VIEW ==================== */
+@media (max-width: 960px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* ==================== EXACT PRINT / SAVE AS PDF ==================== */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .sidebar,
+  .preview-topbar,
+  .sheet-caption,
+  .empty-state {
+    display: none !important;
+  }
+
+  .app-layout {
+    display: block !important;
+  }
+
+  .preview-area {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .sheets-stack {
+    display: block !important;
+    gap: 0 !important;
+  }
+
+  .sheet-wrapper {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .sheet-wrapper:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .sheet {
+    width: 100% !important;
+    height: 10.2in !important;
+    aspect-ratio: auto !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .sheet.a4 {
+    height: 277mm !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Shane’s Tracing Sheets</h1>
+          <p>Printable worksheets • Left-handed &amp; DS friendly</p>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" id="print-btn" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          Print / Save as PDF
+        </button>
+        <div class="pack-summary">
+          <span>Ready: <strong id="page-count-label">9 pages</strong></span>
+          <span id="cue-summary-label">Level 1 (Wide Road)</span>
+        </div>
+      </div>
+
+      <!-- READY-TO-PRINT PDF PACKS (instant 1-tap print on phones & tablets) -->
+      <div class="section">
+        <h2 class="section-title">Instant Ready-to-Print PDFs</h2>
+        <div class="pdf-links">
+          <a class="pdf-link" href="packs/01-week1-starter-pack-color.pdf" target="_blank" rel="noopener">Week 1 Starter Pack (9 pages)</a>
+          <a class="pdf-link" href="packs/02-week1-starter-pack-bw.pdf" target="_blank" rel="noopener">Week 1 — Black &amp; White (9 pages)</a>
+          <a class="pdf-link" href="packs/03-trucks-buses-tracing.pdf" target="_blank" rel="noopener">Trucks, Buses &amp; Tracing (12 pages)</a>
+          <a class="pdf-link" href="packs/04-shane-name-and-letters.pdf" target="_blank" rel="noopener">SHANE Name &amp; Letters (12 pages)</a>
+          <a class="pdf-link" href="packs/05-bears-and-counting-1-to-5.pdf" target="_blank" rel="noopener">Bears &amp; Counting 1–5 (9 pages)</a>
+          <a class="pdf-link" href="packs/06-favorite-sight-words.pdf" target="_blank" rel="noopener">Favorite Sight Words (9 pages)</a>
+        </div>
+      </div>
+
+      <!-- ONE-CLICK STARTER PACKS -->
+      <div class="section">
+        <h2 class="section-title">Quick Starter Packs</h2>
+        <div id="preset-list" class="preset-list"></div>
+      </div>
+
+      <!-- PERSONALIZATION & CUE LEVEL -->
+      <div class="section">
+        <h2 class="section-title">Child &amp; Tracing Level</h2>
+        <div class="row-2 field">
+          <div>
+            <label for="child-name">Name</label>
+            <input type="text" id="child-name" value="SHANE" maxlength="14" />
+          </div>
+          <div>
+            <label for="name-case">Name Case</label>
+            <select id="name-case">
+              <option value="upper">SHANE (All Caps)</option>
+              <option value="title">Shane (Title Case)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cue-level">Faded-Cue Level</label>
+          <select id="cue-level">
+            <option value="level1">Level 1 — Wide Gray Road + Arrows (Start Here)</option>
+            <option value="level2">Level 2 — Bold Dashed + Arrows</option>
+            <option value="level3">Level 3 — Light Dots + Start Dot</option>
+            <option value="level4">Level 4 — Independent + Start Dot</option>
+          </select>
+          <div class="hint">Stay on Level 1 until he traces confidently 3 times without frustration.</div>
+        </div>
+
+        <div class="field">
+          <label>Favorite Themes</label>
+          <div id="theme-chips" class="chip-grid"></div>
+        </div>
+      </div>
+
+      <!-- WORKSHEET BUILDER -->
+      <div class="section">
+        <h2 class="section-title">Build Custom Pack</h2>
+
+        <div class="toggle-row">
+          <span>Coloring + Word Pages</span>
+          <div class="stepper">
+            <button type="button" id="coloring-minus" aria-label="Fewer coloring pages">−</button>
+            <span id="coloring-count">2</span>
+            <button type="button" id="coloring-plus" aria-label="More coloring pages">+</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <span>Name Tracing Pages</span>
+          <div class="stepper">
+            <button type="button" id="name-minus" aria-label="Fewer name pages">−</button>
+            <span id="name-count">2</span>
+            <button type="button" id="name-plus" aria-label="More name pages">+</button>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <span>Auto-Fade Rows on Name Pages (1→3)</span>
+          <input type="checkbox" id="name-autofade" />
+        </label>
+
+        <div class="field" style="margin-top: 10px;">
+          <label>Pre-Writing Paths (OT Developmental Order)</label>
+          <div id="prewriting-chips" class="chip-grid"></div>
+        </div>
+
+        <div class="field" style="margin-top: 12px;">
+          <label>Shapes</label>
+          <div id="shape-chips" class="chip-grid"></div>
+        </div>
+
+        <div class="field" style="margin-top: 12px;">
+          <div class="row-2" style="align-items: end; margin-bottom: 6px;">
+            <label style="margin: 0;">Letters</label>
+            <select id="letter-case" aria-label="Letter case">
+              <option value="upper">Uppercase (A–Z)</option>
+              <option value="lower">Lowercase (a–z)</option>
+            </select>
+          </div>
+          <div class="quick-links">
+            <button type="button" id="letters-shane" class="link-btn">Letters in Name</button>
+            <button type="button" id="letters-straight" class="link-btn">Easy Straight Lines</button>
+            <button type="button" id="letters-clear" class="link-btn">Clear</button>
+          </div>
+          <div id="letter-grid" class="letter-grid"></div>
+        </div>
+
+        <div class="field" style="margin-top: 12px;">
+          <label>Numbers (with Ten-Frames)</label>
+          <div class="quick-links">
+            <button type="button" id="nums-1-5" class="link-btn">1–5</button>
+            <button type="button" id="nums-1-10" class="link-btn">1–10</button>
+            <button type="button" id="nums-clear" class="link-btn">Clear</button>
+          </div>
+          <div id="number-grid" class="num-grid"></div>
+        </div>
+
+        <div class="field" style="margin-top: 12px;">
+          <label for="sight-words">Sight Words (comma or new line)</label>
+          <div class="quick-links">
+            <button type="button" id="words-favorites" class="link-btn">Shane’s Favorites</button>
+            <button type="button" id="words-family" class="link-btn">Family &amp; Everyday</button>
+          </div>
+          <textarea id="sight-words" placeholder="e.g. SHANE, TRUCK, BUS, BEAR, MOM, DAD"></textarea>
+        </div>
+      </div>
+
+      <!-- PRINT OPTIONS -->
+      <div class="section">
+        <h2 class="section-title">Print Settings</h2>
+        <div class="field">
+          <label for="paper-size">Paper Size</label>
+          <select id="paper-size">
+            <option value="letter">US Letter (8.5 × 11 in)</option>
+            <option value="a4">A4 (210 × 297 mm)</option>
+          </select>
+        </div>
+        <label class="toggle-row">
+          <span>Black &amp; White Printer Mode</span>
+          <input type="checkbox" id="bw-mode" />
+        </label>
+        <label class="toggle-row">
+          <span>Include 1-Page Parent Quick Guide</span>
+          <input type="checkbox" id="parent-guide" checked />
+        </label>
+      </div>
+    </aside>
+
+    <main class="preview-area">
+      <div class="preview-topbar">
+        <h2>Live Worksheet Preview</h2>
+        <span class="preview-badge">Left-Handed Friendly • Top-Mounted Models</span>
+      </div>
+      <div id="sheets-stack" class="sheets-stack"></div>
+    </main>
+  </div>
+
+  <script>
+/* ===== strokes.js ===== */
+// Single-stroke vector handwriting glyph definitions (Zaner-Bloser / HWT school print)
+// Coordinate box:
+//   x: 16..84 (width ~68, centered at 50)
+//   y: 10 = capline / ascender, 48 = midline (x-height), 90 = baseline, 116 = descender
+// Each glyph is { w: widthUnits (default 100), strokes: [ "M ... L/Q/C ...", ... ] }
+// Strokes are ordered in standard developmental handwriting order (top-down, left-to-right).
+
+(function (global) {
+  'use strict';
+
+  const GLYPHS = {
+    // ================= UPPERCASE A-Z =================
+    A: {
+      w: 96,
+      strokes: [
+        'M 48 10 L 18 90',
+        'M 48 10 L 78 90',
+        'M 28 62 L 68 62'
+      ]
+    },
+    B: {
+      w: 90,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 22 10 L 54 10 C 74 10 74 48 52 48 L 22 48',
+        'M 22 48 L 56 48 C 78 48 78 90 56 90 L 22 90'
+      ]
+    },
+    C: {
+      w: 90,
+      strokes: [
+        'M 76 24 C 66 10 34 8 22 28 C 12 45 12 58 22 74 C 34 92 66 90 76 76'
+      ]
+    },
+    D: {
+      w: 92,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 22 10 L 46 10 C 82 10 82 90 46 90 L 22 90'
+      ]
+    },
+    E: {
+      w: 84,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 22 10 L 72 10',
+        'M 22 48 L 64 48',
+        'M 22 90 L 72 90'
+      ]
+    },
+    F: {
+      w: 82,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 22 10 L 70 10',
+        'M 22 48 L 62 48'
+      ]
+    },
+    G: {
+      w: 94,
+      strokes: [
+        'M 76 24 C 66 10 34 8 22 28 C 12 45 12 58 22 74 C 34 92 68 92 76 74 L 76 52 L 50 52'
+      ]
+    },
+    H: {
+      w: 92,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 72 10 L 72 90',
+        'M 22 48 L 72 48'
+      ]
+    },
+    I: {
+      w: 66,
+      strokes: [
+        'M 33 10 L 33 90',
+        'M 16 10 L 50 10',
+        'M 16 90 L 50 90'
+      ]
+    },
+    J: {
+      w: 78,
+      strokes: [
+        'M 56 10 L 56 68 C 56 90 22 92 18 72',
+        'M 34 10 L 70 10'
+      ]
+    },
+    K: {
+      w: 88,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 72 10 L 24 52',
+        'M 38 40 L 74 90'
+      ]
+    },
+    L: {
+      w: 78,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 22 90 L 68 90'
+      ]
+    },
+    M: {
+      w: 104,
+      strokes: [
+        'M 18 10 L 18 90',
+        'M 18 10 L 52 62 L 86 10',
+        'M 86 10 L 86 90'
+      ]
+    },
+    N: {
+      w: 94,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 22 10 L 72 90',
+        'M 72 10 L 72 90'
+      ]
+    },
+    O: {
+      w: 96,
+      strokes: [
+        'M 48 10 C 14 10 14 90 48 90 C 82 90 82 10 48 10'
+      ]
+    },
+    P: {
+      w: 86,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 22 10 L 52 10 C 76 10 76 52 52 52 L 22 52'
+      ]
+    },
+    Q: {
+      w: 96,
+      strokes: [
+        'M 48 10 C 14 10 14 90 48 90 C 82 90 82 10 48 10',
+        'M 56 68 L 80 92'
+      ]
+    },
+    R: {
+      w: 88,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 22 10 L 52 10 C 74 10 74 50 52 50 L 22 50',
+        'M 46 50 L 74 90'
+      ]
+    },
+    S: {
+      w: 86,
+      strokes: [
+        'M 70 22 C 64 8 24 8 22 28 C 20 46 72 48 72 70 C 72 92 28 92 18 76'
+      ]
+    },
+    T: {
+      w: 86,
+      strokes: [
+        'M 43 10 L 43 90',
+        'M 14 10 L 72 10'
+      ]
+    },
+    U: {
+      w: 92,
+      strokes: [
+        'M 22 10 L 22 64 C 22 92 72 92 72 64 L 72 10'
+      ]
+    },
+    V: {
+      w: 92,
+      strokes: [
+        'M 18 10 L 46 90',
+        'M 74 10 L 46 90'
+      ]
+    },
+    W: {
+      w: 112,
+      strokes: [
+        'M 14 10 L 32 90 L 56 36 L 80 90 L 98 10'
+      ]
+    },
+    X: {
+      w: 88,
+      strokes: [
+        'M 20 10 L 70 90',
+        'M 70 10 L 20 90'
+      ]
+    },
+    Y: {
+      w: 88,
+      strokes: [
+        'M 18 10 L 44 50',
+        'M 70 10 L 44 50 L 44 90'
+      ]
+    },
+    Z: {
+      w: 86,
+      strokes: [
+        'M 18 10 L 70 10 L 18 90 L 70 90'
+      ]
+    },
+
+    // ================= LOWERCASE a-z (school print, single-story a & g) =================
+    a: {
+      w: 82,
+      strokes: [
+        'M 64 56 C 54 44 20 44 20 69 C 20 92 54 92 64 78',
+        'M 64 48 L 64 90'
+      ]
+    },
+    b: {
+      w: 82,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 22 58 C 32 44 66 44 66 69 C 66 92 32 92 22 80'
+      ]
+    },
+    c: {
+      w: 76,
+      strokes: [
+        'M 64 56 C 54 44 20 44 20 69 C 20 92 54 92 64 80'
+      ]
+    },
+    d: {
+      w: 82,
+      strokes: [
+        'M 64 58 C 54 44 20 44 20 69 C 20 92 54 92 64 80',
+        'M 64 10 L 64 90'
+      ]
+    },
+    e: {
+      w: 80,
+      strokes: [
+        'M 20 68 L 66 68 C 66 44 20 44 20 69 C 20 92 54 92 64 82'
+      ]
+    },
+    f: {
+      w: 64,
+      strokes: [
+        'M 52 16 C 40 6 28 12 28 28 L 28 90',
+        'M 14 48 L 50 48'
+      ]
+    },
+    g: {
+      w: 82,
+      strokes: [
+        'M 64 58 C 54 44 20 44 20 69 C 20 92 54 92 64 80',
+        'M 64 48 L 64 102 C 64 120 30 120 22 108'
+      ]
+    },
+    h: {
+      w: 82,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 22 62 C 26 44 64 44 64 64 L 64 90'
+      ]
+    },
+    i: {
+      w: 44,
+      strokes: [
+        'M 22 48 L 22 90',
+        'M 22 24 L 22 26'
+      ]
+    },
+    j: {
+      w: 52,
+      strokes: [
+        'M 34 48 L 34 102 C 34 120 14 120 10 108',
+        'M 34 24 L 34 26'
+      ]
+    },
+    k: {
+      w: 76,
+      strokes: [
+        'M 22 10 L 22 90',
+        'M 62 48 L 24 72',
+        'M 36 64 L 64 90'
+      ]
+    },
+    l: {
+      w: 44,
+      strokes: [
+        'M 22 10 L 22 90'
+      ]
+    },
+    m: {
+      w: 106,
+      strokes: [
+        'M 18 48 L 18 90',
+        'M 18 62 C 22 44 54 44 54 64 L 54 90',
+        'M 54 62 C 58 44 90 44 90 64 L 90 90'
+      ]
+    },
+    n: {
+      w: 82,
+      strokes: [
+        'M 22 48 L 22 90',
+        'M 22 62 C 26 44 64 44 64 64 L 64 90'
+      ]
+    },
+    o: {
+      w: 82,
+      strokes: [
+        'M 42 48 C 14 48 14 90 42 90 C 70 90 70 48 42 48'
+      ]
+    },
+    p: {
+      w: 82,
+      strokes: [
+        'M 22 48 L 22 116',
+        'M 22 58 C 32 44 66 44 66 69 C 66 92 32 92 22 80'
+      ]
+    },
+    q: {
+      w: 82,
+      strokes: [
+        'M 64 58 C 54 44 20 44 20 69 C 20 92 54 92 64 80',
+        'M 64 48 L 64 116'
+      ]
+    },
+    r: {
+      w: 64,
+      strokes: [
+        'M 22 48 L 22 90',
+        'M 22 64 C 26 48 44 46 54 52'
+      ]
+    },
+    s: {
+      w: 72,
+      strokes: [
+        'M 58 55 C 50 44 20 44 20 58 C 20 70 60 68 60 80 C 60 92 26 92 18 82'
+      ]
+    },
+    t: {
+      w: 62,
+      strokes: [
+        'M 30 16 L 30 90',
+        'M 14 48 L 48 48'
+      ]
+    },
+    u: {
+      w: 82,
+      strokes: [
+        'M 22 48 L 22 72 C 22 92 64 92 64 72 L 64 48',
+        'M 64 48 L 64 90'
+      ]
+    },
+    v: {
+      w: 78,
+      strokes: [
+        'M 16 48 L 39 90 L 62 48'
+      ]
+    },
+    w: {
+      w: 104,
+      strokes: [
+        'M 14 48 L 30 90 L 52 56 L 74 90 L 90 48'
+      ]
+    },
+    x: {
+      w: 76,
+      strokes: [
+        'M 18 48 L 58 90',
+        'M 58 48 L 18 90'
+      ]
+    },
+    y: {
+      w: 78,
+      strokes: [
+        'M 18 48 L 40 90',
+        'M 62 48 L 26 116'
+      ]
+    },
+    z: {
+      w: 74,
+      strokes: [
+        'M 18 48 L 58 48 L 18 90 L 58 90'
+      ]
+    },
+
+    // ================= DIGITS 0-9 =================
+    '0': {
+      w: 88,
+      strokes: [
+        'M 44 10 C 14 10 14 90 44 90 C 74 90 74 10 44 10'
+      ]
+    },
+    '1': {
+      w: 64,
+      strokes: [
+        'M 34 10 L 34 90'
+      ]
+    },
+    '2': {
+      w: 86,
+      strokes: [
+        'M 20 28 C 24 8 68 8 68 30 C 68 48 38 66 18 90 L 72 90'
+      ]
+    },
+    '3': {
+      w: 86,
+      strokes: [
+        'M 22 22 C 28 8 68 8 68 28 C 68 44 50 48 38 48 C 56 48 72 56 72 72 C 72 92 28 94 20 78'
+      ]
+    },
+    '4': {
+      w: 88,
+      strokes: [
+        'M 24 10 L 24 54 L 74 54',
+        'M 60 10 L 60 90'
+      ]
+    },
+    '5': {
+      w: 86,
+      strokes: [
+        'M 66 10 L 26 10 L 22 46 C 34 38 72 40 72 66 C 72 92 30 94 20 78'
+      ]
+    },
+    '6': {
+      w: 86,
+      strokes: [
+        'M 62 12 C 30 16 18 48 18 68 C 18 92 68 92 68 68 C 68 46 26 44 19 64'
+      ]
+    },
+    '7': {
+      w: 84,
+      strokes: [
+        'M 18 10 L 70 10 L 34 90'
+      ]
+    },
+    '8': {
+      w: 88,
+      strokes: [
+        'M 44 10 C 16 10 16 46 44 48 C 74 50 74 90 44 90 C 14 90 14 50 44 48 C 72 46 72 10 44 10'
+      ]
+    },
+    '9': {
+      w: 86,
+      strokes: [
+        'M 66 32 C 66 8 20 8 20 32 C 20 56 64 56 66 34',
+        'M 66 28 L 66 90'
+      ]
+    },
+    ' ': {
+      w: 44,
+      strokes: []
+    },
+    '-': {
+      w: 56,
+      strokes: ['M 14 50 L 42 50']
+    }
+  };
+
+  // Evaluate exact point and tangent along the first segment of an SVG path (M, L, Q, C)
+  // so arrows on curved strokes (S, C, O, 2, 3, 6, 8, 9...) hug the actual curve cleanly!
+  function analyzeStroke(d) {
+    const tokens = d.match(/[MLQC]|-?\d*\.?\d+/g) || [];
+    let i = 0;
+    let cmd = '';
+    let x0 = 0, y0 = 0;
+    let cx = 0, cy = 0;
+    let startSet = false;
+    let firstSeg = null;
+
+    while (i < tokens.length) {
+      const t = tokens[i];
+      if (/^[MLQC]$/.test(t)) {
+        cmd = t;
+        i++;
+        continue;
+      }
+      if (cmd === 'M') {
+        cx = parseFloat(tokens[i++]);
+        cy = parseFloat(tokens[i++]);
+        if (!startSet) {
+          x0 = cx;
+          y0 = cy;
+          startSet = true;
+        }
+        cmd = 'L';
+      } else if (cmd === 'L') {
+        const nx = parseFloat(tokens[i++]);
+        const ny = parseFloat(tokens[i++]);
+        if (!firstSeg && (nx !== cx || ny !== cy)) {
+          firstSeg = { type: 'L', p0: [cx, cy], p1: [nx, ny] };
+        }
+        cx = nx;
+        cy = ny;
+      } else if (cmd === 'Q') {
+        const qx = parseFloat(tokens[i++]);
+        const qy = parseFloat(tokens[i++]);
+        const nx = parseFloat(tokens[i++]);
+        const ny = parseFloat(tokens[i++]);
+        if (!firstSeg) {
+          firstSeg = { type: 'Q', p0: [cx, cy], p1: [qx, qy], p2: [nx, ny] };
+        }
+        cx = nx;
+        cy = ny;
+      } else if (cmd === 'C') {
+        const c1x = parseFloat(tokens[i++]);
+        const c1y = parseFloat(tokens[i++]);
+        const c2x = parseFloat(tokens[i++]);
+        const c2y = parseFloat(tokens[i++]);
+        const nx = parseFloat(tokens[i++]);
+        const ny = parseFloat(tokens[i++]);
+        if (!firstSeg) {
+          firstSeg = { type: 'C', p0: [cx, cy], p1: [c1x, c1y], p2: [c2x, c2y], p3: [nx, ny] };
+        }
+        cx = nx;
+        cy = ny;
+      } else {
+        i++;
+      }
+    }
+
+    // Sample point + tangent at arc distance `dist` along firstSeg
+    function sampleAtDist(dist) {
+      if (!firstSeg) return { x: x0, y: y0, angle: 90 };
+      if (firstSeg.type === 'L') {
+        const dx = firstSeg.p1[0] - firstSeg.p0[0];
+        const dy = firstSeg.p1[1] - firstSeg.p0[1];
+        const len = Math.hypot(dx, dy) || 1;
+        const frac = Math.min(dist / len, 0.85);
+        return {
+          x: firstSeg.p0[0] + dx * frac,
+          y: firstSeg.p0[1] + dy * frac,
+          angle: Math.atan2(dy, dx) * (180 / Math.PI)
+        };
+      }
+      // Step along Bezier in small increments to hit target arc length accurately
+      const steps = 40;
+      let prevX = firstSeg.p0[0];
+      let prevY = firstSeg.p0[1];
+      let accum = 0;
+      for (let s = 1; s <= steps; s++) {
+        const u = s / steps;
+        const mu = 1 - u;
+        let px, py, tx, ty;
+        if (firstSeg.type === 'Q') {
+          const [p0, p1, p2] = [firstSeg.p0, firstSeg.p1, firstSeg.p2];
+          px = mu * mu * p0[0] + 2 * mu * u * p1[0] + u * u * p2[0];
+          py = mu * mu * p0[1] + 2 * mu * u * p1[1] + u * u * p2[1];
+          tx = 2 * mu * (p1[0] - p0[0]) + 2 * u * (p2[0] - p1[0]);
+          ty = 2 * mu * (p1[1] - p0[1]) + 2 * u * (p2[1] - p1[1]);
+        } else {
+          const [p0, p1, p2, p3] = [firstSeg.p0, firstSeg.p1, firstSeg.p2, firstSeg.p3];
+          px = mu * mu * mu * p0[0] + 3 * mu * mu * u * p1[0] + 3 * mu * u * u * p2[0] + u * u * u * p3[0];
+          py = mu * mu * mu * p0[1] + 3 * mu * mu * u * p1[1] + 3 * mu * u * u * p2[1] + u * u * u * p3[1];
+          tx = 3 * mu * mu * (p1[0] - p0[0]) + 6 * mu * u * (p2[0] - p1[0]) + 3 * u * u * (p3[0] - p2[0]);
+          ty = 3 * mu * mu * (p1[1] - p0[1]) + 6 * mu * u * (p2[1] - p1[1]) + 3 * u * u * (p3[1] - p2[1]);
+        }
+        accum += Math.hypot(px - prevX, py - prevY);
+        if (accum >= dist || s === steps) {
+          return { x: px, y: py, angle: Math.atan2(ty, tx) * (180 / Math.PI) };
+        }
+        prevX = px;
+        prevY = py;
+      }
+      return { x: x0, y: y0, angle: 90 };
+    }
+
+    const isDot = Math.hypot(cx - x0, cy - y0) < 4 && tokens.length <= 6;
+    const initSample = sampleAtDist(6);
+    return {
+      start: [x0, y0],
+      end: [cx, cy],
+      angle: initSample.angle,
+      sampleAtDist,
+      isDot
+    };
+  }
+
+  // Render a single glyph inside a <g transform="translate(x,y) scale(s)">
+  // mode: 'model' | 'level1' | 'level2' | 'level3' | 'level4'
+  function renderGlyphSVG(ch, opts) {
+    const glyph = GLYPHS[ch] || GLYPHS[ch.toUpperCase()];
+    if (!glyph) return '';
+
+    const mode = opts.mode || 'level1';
+    const bw = !!opts.bw;
+    const showNumbers = opts.showNumbers !== false;
+    const showArrows = opts.showArrows !== false;
+
+    const colors = bw
+      ? {
+          model: '#111827',
+          road: '#d4d4d8',
+          roadEdge: '#a1a1aa',
+          dash: '#3f3f46',
+          dot: '#71717a',
+          ghost: '#e4e4e7',
+          startFill: '#18181b',
+          startText: '#ffffff',
+          arrow: '#18181b',
+          stopFill: '#52525b'
+        }
+      : {
+          model: '#1e293b',
+          road: '#dbe4ee',
+          roadEdge: '#b8c7d9',
+          dash: '#475569',
+          dot: '#94a3b8',
+          ghost: '#e8edf3',
+          startFill: '#16a34a',
+          startText: '#ffffff',
+          arrow: '#15803d',
+          stopFill: '#dc2626'
+        };
+
+    let out = '';
+
+    // 1. Base strokes (wide road / model / dashed / dotted)
+    glyph.strokes.forEach((d) => {
+      if (mode === 'model') {
+        out += `<path d="${d}" fill="none" stroke="${colors.model}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else if (mode === 'level1') {
+        // Wide tracing road + crisp dashed centerline
+        out += `<path d="${d}" fill="none" stroke="${colors.roadEdge}" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+        out += `<path d="${d}" fill="none" stroke="${colors.road}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>`;
+        out += `<path d="${d}" fill="none" stroke="${colors.dash}" stroke-width="2.3" stroke-dasharray="4.5 5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else if (mode === 'level2') {
+        // Narrow subtle guide + bold dashed centerline
+        out += `<path d="${d}" fill="none" stroke="${colors.ghost}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+        out += `<path d="${d}" fill="none" stroke="${colors.dash}" stroke-width="3" stroke-dasharray="5 5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else if (mode === 'level3') {
+        // Light dotted centerline
+        out += `<path d="${d}" fill="none" stroke="${colors.dot}" stroke-width="2.4" stroke-dasharray="1.2 6.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else if (mode === 'level4') {
+        // Ultra-faint ghost for independent writing confidence
+        out += `<path d="${d}" fill="none" stroke="${colors.ghost}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+    });
+
+    // 2. Start dots, stroke numbers, and directional arrows (rendered on top)
+    glyph.strokes.forEach((d, idx) => {
+      const info = analyzeStroke(d);
+      const [sx, sy] = info.start;
+
+      // Avoid overlapping start dots when two strokes begin at exact same point (like A, B, E, F, H, P, R)
+      // Offset later identical start dots cleanly along their own stroke curve
+      let dotX = sx;
+      let dotY = sy;
+      let sameStartCount = 0;
+      for (let prev = 0; prev < idx; prev++) {
+        const pInfo = analyzeStroke(glyph.strokes[prev]);
+        if (Math.hypot(pInfo.start[0] - sx, pInfo.start[1] - sy) < 6) {
+          sameStartCount++;
+        }
+      }
+      const dotDist = sameStartCount > 0 && !info.isDot ? 13.5 * sameStartCount : 0;
+      if (dotDist > 0) {
+        const dp = info.sampleAtDist(dotDist);
+        dotX = dp.x;
+        dotY = dp.y;
+      }
+
+      // Direction arrow hugging the actual stroke curve (model, level1, level2)
+      if (showArrows && !info.isDot && (mode === 'model' || mode === 'level1' || mode === 'level2')) {
+        const arrowDist = dotDist + 13.5;
+        const ap = info.sampleAtDist(arrowDist);
+        const arrowSize = mode === 'model' ? 5.2 : 4.2;
+        out += `<g transform="translate(${ap.x.toFixed(1)},${ap.y.toFixed(1)}) rotate(${ap.angle.toFixed(1)})">`;
+        out += `<polygon points="${arrowSize},0 ${-arrowSize * 0.8},${-arrowSize * 0.72} ${-arrowSize * 0.35},0 ${-arrowSize * 0.8},${arrowSize * 0.72}" fill="${colors.arrow}" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/>`;
+        out += `</g>`;
+      }
+
+      // Start dot (every mode! In level 4, smaller green start dot gives errorless anchor)
+      const dotR = mode === 'model' ? 6.6 : mode === 'level1' ? 5.8 : mode === 'level2' ? 5.0 : 4.2;
+      out += `<circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="${dotR}" fill="${colors.startFill}" stroke="#ffffff" stroke-width="1.4"/>`;
+      if (showNumbers && (mode === 'model' || mode === 'level1' || (mode === 'level2' && glyph.strokes.length > 1))) {
+        const fontSize = mode === 'model' ? 8.2 : 7.0;
+        out += `<text x="${dotX.toFixed(1)}" y="${(dotY + fontSize * 0.36).toFixed(1)}" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="${fontSize}" fill="${colors.startText}">${idx + 1}</text>`;
+      }
+    });
+
+    return out;
+  }
+
+  // Render an entire word (e.g., "SHANE", "TRUCK") scaled to fit inside (boxX, boxY, boxW, boxH)
+  // Includes clean primary handwriting guide lines (top solid, midline dashed, baseline solid)
+  function renderWordRowSVG(word, opts) {
+    const x = opts.x || 0;
+    const y = opts.y || 0;
+    const w = opts.w || 680;
+    const h = opts.h || 110;
+    const mode = opts.mode || 'level1';
+    const bw = !!opts.bw;
+    const showLines = opts.showLines !== false;
+    const align = opts.align || 'center'; // 'center' | 'left'
+    const letterGap = opts.letterGap !== undefined ? opts.letterGap : 14;
+    const showArrows = opts.showArrows !== false;
+    const showNumbers = opts.showNumbers !== false;
+
+    const chars = Array.from(word);
+    const hasDescender = chars.some((c) => 'gjpqy'.includes(c));
+    const glyphHeight = hasDescender ? 124 : 100;
+
+    let totalUnits = 0;
+    chars.forEach((c, idx) => {
+      const g = GLYPHS[c] || GLYPHS[c.toUpperCase()] || GLYPHS[' '];
+      totalUnits += g.w + (idx < chars.length - 1 ? letterGap : 0);
+    });
+
+    // Scale to fit height (with comfortable padding) and width
+    const scaleByH = (h * 0.92) / glyphHeight;
+    const scaleByW = (w * 0.94) / Math.max(totalUnits, 1);
+    const scale = Math.min(scaleByH, scaleByW, opts.maxScale || 1.6);
+
+    const renderedW = totalUnits * scale;
+    const renderedH = glyphHeight * scale;
+    const startX = align === 'left' ? x + 12 : x + (w - renderedW) / 2;
+    const startY = y + (h - renderedH) / 2;
+
+    let out = '';
+
+    // Handwriting guide lines (capline=10, midline=48, baseline=90)
+    if (showLines) {
+      const topY = startY + 10 * scale;
+      const midY = startY + 48 * scale;
+      const baseY = startY + 90 * scale;
+      const lineStroke = bw ? '#a1a1aa' : '#93c5fd';
+      const baseStroke = bw ? '#52525b' : '#3b82f6';
+      out += `<line x1="${x}" y1="${topY.toFixed(1)}" x2="${x + w}" y2="${topY.toFixed(1)}" stroke="${lineStroke}" stroke-width="1.2"/>`;
+      out += `<line x1="${x}" y1="${midY.toFixed(1)}" x2="${x + w}" y2="${midY.toFixed(1)}" stroke="${lineStroke}" stroke-width="1.2" stroke-dasharray="6 6"/>`;
+      out += `<line x1="${x}" y1="${baseY.toFixed(1)}" x2="${x + w}" y2="${baseY.toFixed(1)}" stroke="${baseStroke}" stroke-width="1.8"/>`;
+      if (hasDescender) {
+        const descY = startY + 116 * scale;
+        out += `<line x1="${x}" y1="${descY.toFixed(1)}" x2="${x + w}" y2="${descY.toFixed(1)}" stroke="${lineStroke}" stroke-width="0.9" stroke-dasharray="3 5"/>`;
+      }
+    }
+
+    let cursorX = startX;
+    chars.forEach((c) => {
+      const g = GLYPHS[c] || GLYPHS[c.toUpperCase()] || GLYPHS[' '];
+      if (g.strokes.length > 0) {
+        out += `<g transform="translate(${cursorX.toFixed(1)},${startY.toFixed(1)}) scale(${scale.toFixed(4)})">`;
+        out += renderGlyphSVG(c, { mode, bw, showArrows, showNumbers });
+        out += `</g>`;
+      }
+      cursorX += (g.w + letterGap) * scale;
+    });
+
+    return out;
+  }
+
+  // Render a single large glyph centered inside a box with guide lines
+  function renderGlyphBoxSVG(ch, opts) {
+    const x = opts.x || 0;
+    const y = opts.y || 0;
+    const w = opts.w || 160;
+    const h = opts.h || 160;
+    const bw = !!opts.bw;
+    const showBox = opts.showBox !== false;
+
+    let out = '';
+    if (showBox) {
+      out += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#ffffff" stroke="${bw ? '#a1a1aa' : '#cbd5e1'}" stroke-width="1.8"/>`;
+    }
+    out += renderWordRowSVG(ch, {
+      x: x + 8,
+      y: y + 8,
+      w: w - 16,
+      h: h - 16,
+      mode: opts.mode || 'level1',
+      bw,
+      showLines: opts.showLines !== false,
+      showArrows: opts.showArrows !== false,
+      showNumbers: opts.showNumbers !== false,
+      maxScale: opts.maxScale || 2.2
+    });
+    return out;
+  }
+
+  global.ShaneStrokes = {
+    GLYPHS,
+    analyzeStroke,
+    renderGlyphSVG,
+    renderWordRowSVG,
+    renderGlyphBoxSVG
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+/* ===== illustrations.js ===== */
+// Bold, thick-line coloring-book SVG illustrations tailored to Shane's interests:
+// Monster trucks, school buses, pickup trucks, race cars, dump trucks,
+// teddy bears, stuffed puppies, big bears, and fun path/letter/counting icons.
+// All shapes use white fills and crisp dark outlines for clean coloring on paper.
+
+(function (global) {
+  'use strict';
+
+  const S = 'stroke="#111827" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"';
+  const S_THIN = 'stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  const S_DASH = 'stroke="#111827" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"';
+
+  // Helper to generate knobby monster truck wheel centered at (cx, cy) with radius r
+  function knobbyWheel(cx, cy, r) {
+    let out = '';
+    const knobs = 12;
+    for (let i = 0; i < knobs; i++) {
+      const a = (i * 360) / knobs;
+      out += `<g transform="translate(${cx},${cy}) rotate(${a})">`;
+      out += `<rect x="-7" y="${-r - 6}" width="14" height="10" rx="3" fill="#ffffff" ${S_THIN}/>`;
+      out += `</g>`;
+    }
+    out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" ${S}/>`;
+    out += `<circle cx="${cx}" cy="${cy}" r="${(r * 0.56).toFixed(1)}" fill="#ffffff" ${S_THIN}/>`;
+    out += `<circle cx="${cx}" cy="${cy}" r="${(r * 0.22).toFixed(1)}" fill="#ffffff" ${S_THIN}/>`;
+    // 5 hub lug dots
+    for (let i = 0; i < 5; i++) {
+      const rad = (i * 72 - 90) * (Math.PI / 180);
+      const lx = cx + Math.cos(rad) * (r * 0.39);
+      const ly = cy + Math.sin(rad) * (r * 0.39);
+      out += `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="2.6" fill="#111827"/>`;
+    }
+    return out;
+  }
+
+  // Helper for standard smooth wheel
+  function smoothWheel(cx, cy, r) {
+    return `
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" ${S}/>
+      <circle cx="${cx}" cy="${cy}" r="${(r * 0.58).toFixed(1)}" fill="#ffffff" ${S_THIN}/>
+      <circle cx="${cx}" cy="${cy}" r="${(r * 0.22).toFixed(1)}" fill="#ffffff" ${S_THIN}/>
+    `;
+  }
+
+  // Helper for 5-point star centered at (cx, cy)
+  function starPoints(cx, cy, outerR, innerR) {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? outerR : innerR;
+      const rad = ((i * 36 - 90) * Math.PI) / 180;
+      pts.push(`${(cx + Math.cos(rad) * r).toFixed(1)},${(cy + Math.sin(rad) * r).toFixed(1)}`);
+    }
+    return pts.join(' ');
+  }
+
+  const HERO_SVGS = {
+    monsterTruck: {
+      id: 'monsterTruck',
+      label: 'MONSTER TRUCK',
+      shortLabel: 'TRUCK',
+      theme: 'monster',
+      viewBox: '0 0 320 220',
+      svg: `
+        <!-- Ground line -->
+        <line x1="18" y1="204" x2="302" y2="204" ${S_THIN}/>
+        <!-- Exhaust pipes behind cab -->
+        <path d="M 118 82 L 118 40 L 106 30" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 118 82 L 118 40 L 106 30" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Suspension struts & chassis -->
+        <rect x="86" y="130" width="148" height="16" rx="6" fill="#ffffff" ${S}/>
+        <path d="M 92 146 L 86 164 M 106 146 L 100 164 M 214 146 L 220 164 M 228 146 L 234 164" fill="none" ${S_THIN}/>
+        <!-- Coil springs -->
+        <path d="M 96 124 L 84 132 L 104 138 L 86 146 M 222 124 L 234 132 L 214 138 L 232 146" fill="none" ${S_THIN}/>
+        <!-- Truck body -->
+        <path d="M 38 86 L 122 86 L 140 46 L 220 46 L 238 86 L 282 90 C 292 92 294 100 294 114 L 294 130 L 38 130 Z" fill="#ffffff" ${S}/>
+        <!-- Roof roll-bar lights -->
+        <rect x="164" y="34" width="34" height="12" rx="5" fill="#ffffff" ${S_THIN}/>
+        <circle cx="173" cy="40" r="3" fill="#ffffff" ${S_THIN}/>
+        <circle cx="189" cy="40" r="3" fill="#ffffff" ${S_THIN}/>
+        <!-- Cab window -->
+        <path d="M 148 56 L 212 56 L 224 86 L 136 86 Z" fill="#ffffff" ${S_THIN}/>
+        <line x1="176" y1="56" x2="176" y2="86" ${S_THIN}/>
+        <!-- Door panel & handle -->
+        <rect x="142" y="92" width="76" height="32" rx="4" fill="#ffffff" ${S_THIN}/>
+        <line x1="154" y1="100" x2="166" y2="100" ${S_THIN}/>
+        <!-- Cool star decal on door -->
+        <polygon points="${starPoints(192, 108, 12, 5.2)}" fill="#ffffff" ${S_THIN}/>
+        <!-- Racing stripe on cargo bed -->
+        <rect x="46" y="100" width="84" height="14" rx="3" fill="#ffffff" ${S_THIN}/>
+        <!-- Front bumper & headlight -->
+        <rect x="284" y="114" width="16" height="16" rx="5" fill="#ffffff" ${S_THIN}/>
+        <rect x="278" y="94" width="16" height="14" rx="4" fill="#ffffff" ${S_THIN}/>
+        <!-- Rear bumper -->
+        <rect x="28" y="116" width="14" height="14" rx="4" fill="#ffffff" ${S_THIN}/>
+        <!-- Giant knobby wheels -->
+        ${knobbyWheel(90, 158, 39)}
+        ${knobbyWheel(232, 158, 39)}
+      `
+    },
+
+    schoolBus: {
+      id: 'schoolBus',
+      label: 'SCHOOL BUS',
+      shortLabel: 'BUS',
+      theme: 'bus',
+      viewBox: '0 0 320 220',
+      svg: `
+        <!-- Road line -->
+        <line x1="14" y1="192" x2="306" y2="192" ${S_THIN}/>
+        <!-- Flashing roof lights -->
+        <rect x="66" y="42" width="20" height="10" rx="4" fill="#ffffff" ${S_THIN}/>
+        <rect x="218" y="42" width="20" height="10" rx="4" fill="#ffffff" ${S_THIN}/>
+        <!-- Main Bus Body -->
+        <path d="M 32 52 L 242 52 C 254 52 260 60 264 76 L 268 100 L 296 106 C 304 108 308 116 308 128 L 308 164 L 24 164 L 24 64 C 24 56 28 52 32 52 Z" fill="#ffffff" ${S}/>
+        <!-- Classic side stripe -->
+        <rect x="24" y="122" width="284" height="16" fill="#ffffff" ${S_THIN}/>
+        <!-- Big passenger windows (4 spacious windows to color) -->
+        <rect x="40" y="68" width="38" height="40" rx="6" fill="#ffffff" ${S_THIN}/>
+        <rect x="88" y="68" width="38" height="40" rx="6" fill="#ffffff" ${S_THIN}/>
+        <rect x="136" y="68" width="38" height="40" rx="6" fill="#ffffff" ${S_THIN}/>
+        <rect x="184" y="68" width="36" height="40" rx="6" fill="#ffffff" ${S_THIN}/>
+        <!-- Front bus door -->
+        <rect x="228" y="68" width="26" height="90" rx="4" fill="#ffffff" ${S_THIN}/>
+        <line x1="241" y1="68" x2="241" y2="158" ${S_THIN}/>
+        <line x1="228" y1="112" x2="254" y2="112" ${S_THIN}/>
+        <!-- Front grille & headlight -->
+        <rect x="294" y="124" width="14" height="16" rx="4" fill="#ffffff" ${S_THIN}/>
+        <rect x="298" y="150" width="16" height="14" rx="4" fill="#ffffff" ${S_THIN}/>
+        <rect x="16" y="150" width="14" height="14" rx="4" fill="#ffffff" ${S_THIN}/>
+        <!-- Folding STOP sign on side! -->
+        <polygon points="108,118 122,118 132,128 132,142 122,152 108,152 98,142 98,128" fill="#ffffff" ${S_THIN}/>
+        <text x="115" y="139" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="10" fill="#111827">STOP</text>
+        <!-- Wheels -->
+        ${smoothWheel(84, 166, 26)}
+        ${smoothWheel(258, 166, 26)}
+      `
+    },
+
+    pickupTruck: {
+      id: 'pickupTruck',
+      label: 'PICKUP TRUCK',
+      shortLabel: 'TRUCK',
+      theme: 'trucks',
+      viewBox: '0 0 320 220',
+      svg: `
+        <line x1="16" y1="192" x2="304" y2="192" ${S_THIN}/>
+        <!-- Truck body -->
+        <path d="M 32 104 L 138 104 L 154 56 L 222 56 L 244 102 L 288 106 C 296 108 300 116 300 128 L 300 162 L 28 162 L 28 112 C 28 106 30 104 32 104 Z" fill="#ffffff" ${S}/>
+        <!-- Cargo bed inner rail -->
+        <rect x="38" y="114" width="92" height="14" rx="4" fill="#ffffff" ${S_THIN}/>
+        <!-- Cab window -->
+        <path d="M 162 66 L 216 66 L 234 102 L 150 102 Z" fill="#ffffff" ${S_THIN}/>
+        <line x1="190" y1="66" x2="190" y2="102" ${S_THIN}/>
+        <!-- Door outline & handle -->
+        <rect x="150" y="108" width="76" height="46" rx="5" fill="#ffffff" ${S_THIN}/>
+        <rect x="160" y="118" width="16" height="6" rx="3" fill="#ffffff" ${S_THIN}/>
+        <!-- Headlight & bumpers -->
+        <rect x="284" y="116" width="16" height="16" rx="4" fill="#ffffff" ${S_THIN}/>
+        <rect x="292" y="144" width="16" height="16" rx="5" fill="#ffffff" ${S_THIN}/>
+        <rect x="18" y="144" width="16" height="16" rx="5" fill="#ffffff" ${S_THIN}/>
+        <!-- Wheel wells -->
+        <path d="M 56 162 A 34 34 0 0 1 124 162" fill="#ffffff" ${S_THIN}/>
+        <path d="M 210 162 A 34 34 0 0 1 278 162" fill="#ffffff" ${S_THIN}/>
+        <!-- Wheels -->
+        ${smoothWheel(90, 162, 29)}
+        ${smoothWheel(244, 162, 29)}
+      `
+    },
+
+    raceCar: {
+      id: 'raceCar',
+      label: 'RACE CAR',
+      shortLabel: 'CAR',
+      theme: 'cars',
+      viewBox: '0 0 320 220',
+      svg: `
+        <line x1="16" y1="190" x2="304" y2="190" ${S_THIN}/>
+        <!-- Rear spoiler -->
+        <path d="M 40 112 L 26 78 L 58 78 L 62 110" fill="#ffffff" ${S}/>
+        <!-- Sleek car body -->
+        <path d="M 32 122 C 32 108 50 104 82 104 L 116 68 C 134 54 186 54 210 72 L 244 104 L 284 112 C 298 116 304 126 304 142 L 304 160 L 28 160 Z" fill="#ffffff" ${S}/>
+        <!-- Cockpit window -->
+        <path d="M 122 76 C 138 66 178 66 198 78 L 222 104 L 102 104 Z" fill="#ffffff" ${S_THIN}/>
+        <line x1="164" y1="68" x2="164" y2="104" ${S_THIN}/>
+        <!-- Racing stripe -->
+        <path d="M 32 128 L 300 128 L 300 140 L 32 140 Z" fill="#ffffff" ${S_THIN}/>
+        <!-- Racing number circle -->
+        <circle cx="164" cy="134" r="20" fill="#ffffff" ${S_THIN}/>
+        <text x="164" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="22" fill="#111827">1</text>
+        <!-- Headlight -->
+        <ellipse cx="288" cy="126" rx="10" ry="8" fill="#ffffff" ${S_THIN}/>
+        <!-- Wheels -->
+        ${smoothWheel(88, 160, 29)}
+        ${smoothWheel(242, 160, 29)}
+      `
+    },
+
+    dumpTruck: {
+      id: 'dumpTruck',
+      label: 'DUMP TRUCK',
+      shortLabel: 'DUMP TRUCK',
+      theme: 'trucks',
+      viewBox: '0 0 320 220',
+      svg: `
+        <line x1="16" y1="194" x2="304" y2="194" ${S_THIN}/>
+        <!-- Chassis -->
+        <rect x="44" y="138" width="244" height="24" rx="6" fill="#ffffff" ${S}/>
+        <!-- Big Tilted Dump Bed -->
+        <path d="M 28 56 L 182 56 L 182 138 L 52 138 L 28 84 Z" fill="#ffffff" ${S}/>
+        <!-- Dump bed overhang shield -->
+        <path d="M 182 56 L 226 56 L 226 70 L 182 70 Z" fill="#ffffff" ${S}/>
+        <!-- Dump bed ribs -->
+        <line x1="80" y1="56" x2="86" y2="138" ${S_THIN}/>
+        <line x1="130" y1="56" x2="130" y2="138" ${S_THIN}/>
+        <!-- Cab -->
+        <path d="M 192 78 L 254 78 L 274 110 L 292 114 L 292 160 L 192 160 Z" fill="#ffffff" ${S}/>
+        <!-- Cab window -->
+        <path d="M 204 88 L 248 88 L 262 114 L 204 114 Z" fill="#ffffff" ${S_THIN}/>
+        <!-- Headlight & bumper -->
+        <rect x="278" y="122" width="14" height="14" rx="3" fill="#ffffff" ${S_THIN}/>
+        <rect x="284" y="146" width="16" height="14" rx="4" fill="#ffffff" ${S_THIN}/>
+        <!-- Chunky tires -->
+        ${knobbyWheel(90, 162, 28)}
+        ${knobbyWheel(242, 162, 28)}
+      `
+    },
+
+    teddyBear: {
+      id: 'teddyBear',
+      label: 'TEDDY BEAR',
+      shortLabel: 'BEAR',
+      theme: 'bears',
+      viewBox: '0 0 320 220',
+      svg: `
+        <!-- Ears -->
+        <circle cx="114" cy="46" r="24" fill="#ffffff" ${S}/>
+        <circle cx="114" cy="46" r="13" fill="#ffffff" ${S_THIN}/>
+        <circle cx="206" cy="46" r="24" fill="#ffffff" ${S}/>
+        <circle cx="206" cy="46" r="13" fill="#ffffff" ${S_THIN}/>
+        <!-- Sitting arms -->
+        <ellipse cx="96" cy="134" rx="28" ry="18" transform="rotate(-24 96 134)" fill="#ffffff" ${S}/>
+        <ellipse cx="224" cy="134" rx="28" ry="18" transform="rotate(24 224 134)" fill="#ffffff" ${S}/>
+        <!-- Big cozy tummy body -->
+        <ellipse cx="160" cy="150" rx="58" ry="52" fill="#ffffff" ${S}/>
+        <!-- Inner belly patch with stitched heart -->
+        <ellipse cx="160" cy="152" rx="38" ry="34" fill="#ffffff" ${S_THIN}/>
+        <path d="M 160 168 C 160 168 140 156 140 144 C 140 136 150 134 160 144 C 170 134 180 136 180 144 C 180 156 160 168 160 168 Z" fill="#ffffff" ${S_THIN}/>
+        <!-- Sitting feet with paw pads -->
+        <ellipse cx="112" cy="186" rx="28" ry="22" fill="#ffffff" ${S}/>
+        <ellipse cx="112" cy="188" rx="16" ry="12" fill="#ffffff" ${S_THIN}/>
+        <ellipse cx="208" cy="186" rx="28" ry="22" fill="#ffffff" ${S}/>
+        <ellipse cx="208" cy="188" rx="16" ry="12" fill="#ffffff" ${S_THIN}/>
+        <!-- Cute Bowtie -->
+        <polygon points="160,114 136,102 136,126" fill="#ffffff" ${S_THIN}/>
+        <polygon points="160,114 184,102 184,126" fill="#ffffff" ${S_THIN}/>
+        <circle cx="160" cy="114" r="7" fill="#ffffff" ${S_THIN}/>
+        <!-- Head -->
+        <circle cx="160" cy="74" r="46" fill="#ffffff" ${S}/>
+        <!-- Snout -->
+        <ellipse cx="160" cy="86" rx="22" ry="16" fill="#ffffff" ${S_THIN}/>
+        <!-- Nose & Smile -->
+        <ellipse cx="160" cy="79" rx="9" ry="6" fill="#111827"/>
+        <path d="M 160 85 L 160 93 M 149 91 C 153 98 167 98 171 91" fill="none" ${S_THIN}/>
+        <!-- Friendly Eyes -->
+        <circle cx="141" cy="64" r="5.5" fill="#111827"/>
+        <circle cx="179" cy="64" r="5.5" fill="#111827"/>
+        <circle cx="139" cy="62" r="1.8" fill="#ffffff"/>
+        <circle cx="177" cy="62" r="1.8" fill="#ffffff"/>
+        <!-- Stitched plush seam detail on forehead -->
+        <line x1="160" y1="30" x2="160" y2="44" ${S_DASH}/>
+      `
+    },
+
+    plushPuppy: {
+      id: 'plushPuppy',
+      label: 'STUFFED PUPPY',
+      shortLabel: 'PUPPY',
+      theme: 'bears',
+      viewBox: '0 0 320 220',
+      svg: `
+        <!-- Wagging tail -->
+        <path d="M 212 166 C 244 156 254 132 240 120 C 228 112 220 132 208 148" fill="#ffffff" ${S}/>
+        <!-- Body -->
+        <ellipse cx="158" cy="152" rx="52" ry="48" fill="#ffffff" ${S}/>
+        <ellipse cx="158" cy="158" rx="30" ry="30" fill="#ffffff" ${S_THIN}/>
+        <!-- Front Paws -->
+        <ellipse cx="128" cy="186" rx="22" ry="16" fill="#ffffff" ${S}/>
+        <ellipse cx="188" cy="186" rx="22" ry="16" fill="#ffffff" ${S}/>
+        <line x1="122" y1="194" x2="122" y2="201" ${S_THIN}/>
+        <line x1="134" y1="194" x2="134" y2="201" ${S_THIN}/>
+        <line x1="182" y1="194" x2="182" y2="201" ${S_THIN}/>
+        <line x1="194" y1="194" x2="194" y2="201" ${S_THIN}/>
+        <!-- Collar & round tag -->
+        <rect x="122" y="106" width="72" height="14" rx="7" fill="#ffffff" ${S_THIN}/>
+        <circle cx="158" cy="126" r="10" fill="#ffffff" ${S_THIN}/>
+        <!-- Floppy ears -->
+        <ellipse cx="102" cy="84" rx="22" ry="38" transform="rotate(14 102 84)" fill="#ffffff" ${S}/>
+        <ellipse cx="214" cy="84" rx="22" ry="38" transform="rotate(-14 214 84)" fill="#ffffff" ${S}/>
+        <!-- Head -->
+        <circle cx="158" cy="70" r="44" fill="#ffffff" ${S}/>
+        <!-- Cute eye patch -->
+        <circle cx="140" cy="64" r="16" fill="#ffffff" ${S_THIN}/>
+        <!-- Snout -->
+        <ellipse cx="158" cy="84" rx="22" ry="15" fill="#ffffff" ${S_THIN}/>
+        <!-- Nose & Happy Smile -->
+        <ellipse cx="158" cy="77" rx="10" ry="6.5" fill="#111827"/>
+        <path d="M 158 84 L 158 91 M 146 90 C 151 97 165 97 170 90" fill="none" ${S_THIN}/>
+        <!-- Eyes -->
+        <circle cx="140" cy="64" r="5.5" fill="#111827"/>
+        <circle cx="176" cy="64" r="5.5" fill="#111827"/>
+        <circle cx="138" cy="62" r="1.8" fill="#ffffff"/>
+        <circle cx="174" cy="62" r="1.8" fill="#ffffff"/>
+      `
+    },
+
+    bigBear: {
+      id: 'bigBear',
+      label: 'BIG BEAR',
+      shortLabel: 'BEAR',
+      theme: 'bears',
+      viewBox: '0 0 320 220',
+      svg: `
+        <line x1="36" y1="204" x2="284" y2="204" ${S_THIN}/>
+        <!-- Ears -->
+        <circle cx="122" cy="40" r="18" fill="#ffffff" ${S}/>
+        <circle cx="122" cy="40" r="9" fill="#ffffff" ${S_THIN}/>
+        <circle cx="198" cy="40" r="18" fill="#ffffff" ${S}/>
+        <circle cx="198" cy="40" r="9" fill="#ffffff" ${S_THIN}/>
+        <!-- Standing Legs -->
+        <rect x="114" y="158" width="38" height="44" rx="16" fill="#ffffff" ${S}/>
+        <rect x="168" y="158" width="38" height="44" rx="16" fill="#ffffff" ${S}/>
+        <!-- Waving Arms -->
+        <ellipse cx="94" cy="116" rx="30" ry="18" transform="rotate(-30 94 116)" fill="#ffffff" ${S}/>
+        <ellipse cx="226" cy="116" rx="30" ry="18" transform="rotate(30 226 116)" fill="#ffffff" ${S}/>
+        <!-- Sturdy Body -->
+        <ellipse cx="160" cy="134" rx="54" ry="50" fill="#ffffff" ${S}/>
+        <ellipse cx="160" cy="138" rx="34" ry="32" fill="#ffffff" ${S_THIN}/>
+        <!-- Cozy Scarf -->
+        <rect x="118" y="92" width="84" height="16" rx="8" fill="#ffffff" ${S_THIN}/>
+        <path d="M 180 108 L 194 142 L 176 146 L 166 108 Z" fill="#ffffff" ${S_THIN}/>
+        <!-- Head -->
+        <circle cx="160" cy="66" r="40" fill="#ffffff" ${S}/>
+        <!-- Snout -->
+        <ellipse cx="160" cy="76" rx="20" ry="14" fill="#ffffff" ${S_THIN}/>
+        <ellipse cx="160" cy="70" rx="8.5" ry="5.5" fill="#111827"/>
+        <path d="M 160 76 L 160 82 M 150 81 C 154 87 166 87 170 81" fill="none" ${S_THIN}/>
+        <!-- Eyes -->
+        <circle cx="144" cy="58" r="5" fill="#111827"/>
+        <circle cx="176" cy="58" r="5" fill="#111827"/>
+      `
+    }
+  };
+
+  // Compact bold icons (viewBox 0 0 120 120) for endpoints, counting, letters, and sight words
+  const ICON_SVGS = {
+    garage: `
+      <polygon points="14,52 60,18 106,52" fill="#ffffff" ${S}/>
+      <rect x="20" y="52" width="80" height="54" fill="#ffffff" ${S}/>
+      <rect x="34" y="64" width="52" height="42" rx="4" fill="#ffffff" ${S_THIN}/>
+      <line x1="34" y1="78" x2="86" y2="78" ${S_THIN}/>
+      <line x1="34" y1="92" x2="86" y2="92" ${S_THIN}/>
+    `,
+    school: `
+      <rect x="52" y="14" width="16" height="18" fill="#ffffff" ${S_THIN}/>
+      <polygon points="14,54 60,26 106,54" fill="#ffffff" ${S}/>
+      <rect x="20" y="54" width="80" height="52" fill="#ffffff" ${S}/>
+      <rect x="48" y="72" width="24" height="34" rx="3" fill="#ffffff" ${S_THIN}/>
+      <rect x="28" y="66" width="14" height="16" rx="2" fill="#ffffff" ${S_THIN}/>
+      <rect x="78" y="66" width="14" height="16" rx="2" fill="#ffffff" ${S_THIN}/>
+      <circle cx="60" cy="42" r="7" fill="#ffffff" ${S_THIN}/>
+    `,
+    ramp: `
+      <polygon points="16,96 102,42 102,96" fill="#ffffff" ${S}/>
+      <line x1="48" y1="76" x2="48" y2="96" ${S_THIN}/>
+      <line x1="76" y1="58" x2="76" y2="96" ${S_THIN}/>
+      <polygon points="${starPoints(46, 36, 18, 8)}" fill="#ffffff" ${S_THIN}/>
+    `,
+    flag: `
+      <line x1="28" y1="20" x2="28" y2="106" stroke="#111827" stroke-width="5.5" stroke-linecap="round"/>
+      <rect x="28" y="24" width="66" height="44" rx="4" fill="#ffffff" ${S}/>
+      <line x1="50" y1="24" x2="50" y2="68" ${S_THIN}/>
+      <line x1="72" y1="24" x2="72" y2="68" ${S_THIN}/>
+      <line x1="28" y1="46" x2="94" y2="46" ${S_THIN}/>
+      <rect x="28" y="24" width="22" height="22" fill="#111827"/>
+      <rect x="72" y="24" width="22" height="22" fill="#111827"/>
+      <rect x="50" y="46" width="22" height="22" fill="#111827"/>
+    `,
+    honeyPot: `
+      <ellipse cx="60" cy="70" rx="36" ry="34" fill="#ffffff" ${S}/>
+      <rect x="34" y="28" width="52" height="16" rx="7" fill="#ffffff" ${S}/>
+      <path d="M 32 44 C 38 56 48 46 54 56 C 60 66 72 52 78 58 C 84 62 88 48 88 44" fill="none" ${S_THIN}/>
+      <rect x="36" y="66" width="48" height="18" rx="4" fill="#ffffff" ${S_THIN}/>
+    `,
+    bed: `
+      <rect x="16" y="44" width="12" height="58" rx="4" fill="#ffffff" ${S}/>
+      <rect x="92" y="58" width="12" height="44" rx="4" fill="#ffffff" ${S}/>
+      <rect x="24" y="66" width="72" height="24" rx="5" fill="#ffffff" ${S}/>
+      <ellipse cx="42" cy="60" rx="14" ry="8" fill="#ffffff" ${S_THIN}/>
+      <path d="M 52 66 L 94 66 L 94 86 L 52 86 Z" fill="#ffffff" ${S_THIN}/>
+    `,
+    star: `
+      <polygon points="${starPoints(60, 62, 46, 20)}" fill="#ffffff" ${S}/>
+    `,
+    wheel: `
+      ${knobbyWheel(60, 60, 36)}
+    `,
+    paw: `
+      <ellipse cx="60" cy="74" rx="26" ry="22" fill="#ffffff" ${S}/>
+      <circle cx="32" cy="48" r="11" fill="#ffffff" ${S}/>
+      <circle cx="50" cy="34" r="11" fill="#ffffff" ${S}/>
+      <circle cx="70" cy="34" r="11" fill="#ffffff" ${S}/>
+      <circle cx="88" cy="48" r="11" fill="#ffffff" ${S}/>
+    `,
+    apple: `
+      <path d="M 60 36 C 36 24 20 46 24 72 C 28 96 48 104 60 96 C 72 104 92 96 96 72 C 100 46 84 24 60 36 Z" fill="#ffffff" ${S}/>
+      <path d="M 60 36 C 60 22 66 16 72 16" fill="none" ${S}/>
+      <ellipse cx="76" cy="24" rx="12" ry="6" transform="rotate(-25 76 24)" fill="#ffffff" ${S_THIN}/>
+    `,
+    ball: `
+      <circle cx="60" cy="60" r="42" fill="#ffffff" ${S}/>
+      <path d="M 24 38 C 46 52 74 52 96 38 M 24 82 C 46 68 74 68 96 82" fill="none" ${S_THIN}/>
+      <line x1="60" y1="18" x2="60" y2="102" ${S_THIN}/>
+    `,
+    bone: `
+      <path d="M 32 48 L 88 48 C 94 38 108 42 106 54 C 110 64 98 76 88 68 L 32 68 C 22 76 10 64 14 54 C 12 42 26 38 32 48 Z" fill="#ffffff" ${S}/>
+    `,
+    sun: `
+      <circle cx="60" cy="60" r="26" fill="#ffffff" ${S}/>
+      ${[0, 45, 90, 135, 180, 225, 270, 315]
+        .map((a) => {
+          const r = (a * Math.PI) / 180;
+          const x1 = (60 + Math.cos(r) * 34).toFixed(1);
+          const y1 = (60 + Math.sin(r) * 34).toFixed(1);
+          const x2 = (60 + Math.cos(r) * 48).toFixed(1);
+          const y2 = (60 + Math.sin(r) * 48).toFixed(1);
+          return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${S}/>`;
+        })
+        .join('')}
+    `,
+    house: `
+      <polygon points="16,56 60,18 104,56" fill="#ffffff" ${S}/>
+      <rect x="24" y="56" width="72" height="48" fill="#ffffff" ${S}/>
+      <rect x="48" y="72" width="24" height="32" fill="#ffffff" ${S_THIN}/>
+      <rect x="32" y="64" width="12" height="12" fill="#ffffff" ${S_THIN}/>
+      <rect x="76" y="64" width="12" height="12" fill="#ffffff" ${S_THIN}/>
+    `,
+    hat: `
+      <ellipse cx="60" cy="84" rx="46" ry="12" fill="#ffffff" ${S}/>
+      <path d="M 30 82 C 30 42 90 42 90 82 Z" fill="#ffffff" ${S}/>
+      <circle cx="60" cy="38" r="8" fill="#ffffff" ${S_THIN}/>
+    `,
+    fish: `
+      <polygon points="24,60 8,40 8,80" fill="#ffffff" ${S}/>
+      <ellipse cx="66" cy="60" rx="42" ry="26" fill="#ffffff" ${S}/>
+      <circle cx="88" cy="54" r="4" fill="#111827"/>
+      <path d="M 56 42 C 48 56 48 64 56 78" fill="none" ${S_THIN}/>
+    `,
+    moon: `
+      <path d="M 74 22 C 44 24 26 48 30 74 C 34 98 62 106 86 92 C 62 92 50 76 52 56 C 54 38 64 28 74 22 Z" fill="#ffffff" ${S}/>
+    `,
+    rocket: `
+      <path d="M 60 14 C 78 32 82 62 78 86 L 42 86 C 38 62 42 32 60 14 Z" fill="#ffffff" ${S}/>
+      <polygon points="42,68 22,94 42,88" fill="#ffffff" ${S}/>
+      <polygon points="78,68 98,94 78,88" fill="#ffffff" ${S}/>
+      <circle cx="60" cy="52" r="12" fill="#ffffff" ${S_THIN}/>
+      <path d="M 48 88 L 60 108 L 72 88 Z" fill="#ffffff" ${S_THIN}/>
+    `,
+    heart: `
+      <path d="M 60 98 C 60 98 18 70 18 44 C 18 26 36 20 50 32 L 60 42 L 70 32 C 84 20 102 26 102 44 C 102 70 60 98 60 98 Z" fill="#ffffff" ${S}/>
+    `,
+    trophy: `
+      <path d="M 32 24 L 88 24 L 82 56 C 78 72 42 72 38 56 Z" fill="#ffffff" ${S}/>
+      <path d="M 34 32 C 18 32 18 54 36 54 M 86 32 C 102 32 102 54 84 54" fill="none" ${S}/>
+      <rect x="52" y="68" width="16" height="18" fill="#ffffff" ${S}/>
+      <rect x="36" y="86" width="48" height="14" rx="4" fill="#ffffff" ${S}/>
+      <polygon points="${starPoints(60, 44, 12, 5)}" fill="#ffffff" ${S_THIN}/>
+    `,
+    tree: `
+      <rect x="50" y="72" width="20" height="32" fill="#ffffff" ${S}/>
+      <circle cx="60" cy="46" r="30" fill="#ffffff" ${S}/>
+      <circle cx="38" cy="58" r="20" fill="#ffffff" ${S}/>
+      <circle cx="82" cy="58" r="20" fill="#ffffff" ${S}/>
+    `,
+    cup: `
+      <path d="M 28 34 L 82 34 L 76 92 C 74 98 36 98 34 92 Z" fill="#ffffff" ${S}/>
+      <path d="M 80 44 C 102 44 102 76 78 76" fill="none" ${S}/>
+    `,
+    // Mini hero wrappers for use in 120x120 counting/icon slots
+    miniMonsterTruck: null,
+    miniSchoolBus: null,
+    miniRaceCar: null,
+    miniPickupTruck: null,
+    miniTeddyBear: null,
+    miniPlushPuppy: null
+  };
+
+  // Render any illustration (hero or compact icon) scaled inside an SVG box (x, y, w, h)
+  function renderIllustrationSVG(id, x, y, w, h) {
+    if (HERO_SVGS[id]) {
+      const hero = HERO_SVGS[id];
+      const [vx, vy, vw, vh] = hero.viewBox.split(' ').map(Number);
+      const scale = Math.min(w / vw, h / vh);
+      const rw = vw * scale;
+      const rh = vh * scale;
+      const dx = x + (w - rw) / 2;
+      const dy = y + (h - rh) / 2;
+      return `<g transform="translate(${dx.toFixed(1)},${dy.toFixed(1)}) scale(${scale.toFixed(4)})">${hero.svg}</g>`;
+    }
+    if (ICON_SVGS[id]) {
+      const scale = Math.min(w / 120, h / 120);
+      const rw = 120 * scale;
+      const rh = 120 * scale;
+      const dx = x + (w - rw) / 2;
+      const dy = y + (h - rh) / 2;
+      return `<g transform="translate(${dx.toFixed(1)},${dy.toFixed(1)}) scale(${scale.toFixed(4)})">${ICON_SVGS[id]}</g>`;
+    }
+    return '';
+  }
+
+  // Letter -> Shane-themed word & illustration mapping (A-Z)
+  const LETTER_WORDS = {
+    A: { word: 'APPLE', icon: 'apple' },
+    B: { word: 'BEAR', icon: 'teddyBear' },
+    C: { word: 'CAR', icon: 'raceCar' },
+    D: { word: 'DUMP TRUCK', icon: 'dumpTruck' },
+    E: { word: 'ENGINE', icon: 'raceCar' },
+    F: { word: 'FLAG', icon: 'flag' },
+    G: { word: 'GARAGE', icon: 'garage' },
+    H: { word: 'HONEY', icon: 'honeyPot' },
+    I: { word: 'ICE CREAM', icon: 'cup' },
+    J: { word: 'JUMP RAMP', icon: 'ramp' },
+    K: { word: 'KING BEAR', icon: 'bigBear' },
+    L: { word: 'LITTLE BEAR', icon: 'teddyBear' },
+    M: { word: 'MONSTER TRUCK', icon: 'monsterTruck' },
+    N: { word: 'NIGHT', icon: 'moon' },
+    O: { word: 'OFF-ROAD', icon: 'monsterTruck' },
+    P: { word: 'PUPPY', icon: 'plushPuppy' },
+    Q: { word: 'QUICK CAR', icon: 'raceCar' },
+    R: { word: 'RACE CAR', icon: 'raceCar' },
+    S: { word: 'SCHOOL BUS', icon: 'schoolBus' },
+    T: { word: 'TRUCK', icon: 'pickupTruck' },
+    U: { word: 'UP RAMP', icon: 'ramp' },
+    V: { word: 'VAN / BUS', icon: 'schoolBus' },
+    W: { word: 'WHEEL', icon: 'wheel' },
+    X: { word: 'X-TRUCK', icon: 'monsterTruck' },
+    Y: { word: 'YELLOW BUS', icon: 'schoolBus' },
+    Z: { word: 'ZOOM CAR', icon: 'raceCar' }
+  };
+
+  // Word -> matching illustration lookup for Sight Words
+  const WORD_ICONS = {
+    SHANE: 'monsterTruck',
+    TRUCK: 'pickupTruck',
+    MONSTER: 'monsterTruck',
+    'MONSTER TRUCK': 'monsterTruck',
+    BUS: 'schoolBus',
+    'SCHOOL BUS': 'schoolBus',
+    CAR: 'raceCar',
+    'RACE CAR': 'raceCar',
+    BEAR: 'teddyBear',
+    TEDDY: 'teddyBear',
+    'TEDDY BEAR': 'teddyBear',
+    DOG: 'plushPuppy',
+    PUPPY: 'plushPuppy',
+    STAR: 'star',
+    BALL: 'ball',
+    HOME: 'house',
+    HOUSE: 'house',
+    SCHOOL: 'school',
+    GARAGE: 'garage',
+    GO: 'raceCar',
+    STOP: 'schoolBus',
+    BIG: 'bigBear',
+    PLAY: 'teddyBear',
+    SUN: 'sun',
+    MOON: 'moon',
+    FISH: 'fish',
+    HAT: 'hat',
+    CUP: 'cup',
+    HEART: 'heart',
+    MOM: 'heart',
+    DAD: 'trophy',
+    LOVE: 'heart',
+    WHEEL: 'wheel',
+    PAW: 'paw',
+    HONEY: 'honeyPot',
+    BED: 'bed',
+    ROCKET: 'rocket',
+    APPLE: 'apple',
+    BONE: 'bone'
+  };
+
+  // Clean vector UI icons for the Top Routine Strip (no emoji font mismatches across OSes!)
+  const ROUTINE_ICONS = {
+    pencil: `
+      <g transform="rotate(-35 16 16)">
+        <rect x="11" y="4" width="10" height="19" rx="2" fill="#ffffff" stroke="#111827" stroke-width="2.2"/>
+        <polygon points="11,23 21,23 16,30" fill="#ffffff" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="11" y1="9" x2="21" y2="9" stroke="#111827" stroke-width="2"/>
+      </g>
+    `,
+    crayon: `
+      <g transform="rotate(-35 16 16)">
+        <rect x="11" y="6" width="10" height="18" rx="1.5" fill="#ffffff" stroke="#111827" stroke-width="2.2"/>
+        <polygon points="12,24 20,24 18,30 14,30" fill="#ffffff" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="11" y1="11" x2="21" y2="11" stroke="#111827" stroke-width="2"/>
+        <line x1="11" y1="19" x2="21" y2="19" stroke="#111827" stroke-width="2"/>
+      </g>
+    `,
+    star: `<polygon points="${starPoints(16, 16, 13, 5.6)}" fill="#ffffff" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>`
+  };
+
+  global.ShaneArt = {
+    HERO_SVGS,
+    ICON_SVGS,
+    LETTER_WORDS,
+    WORD_ICONS,
+    ROUTINE_ICONS,
+    starPoints,
+    renderIllustrationSVG
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+/* ===== worksheets.js ===== */
+// Printable SVG/HTML worksheet generator engine for Shane's Tracing Sheets.
+// Research-aligned for Down syndrome + left-handed learners:
+//   - Errorless learning with 4 faded-cue levels (wide road -> dashed -> dotted -> ghost)
+//   - Top-mounted models (never covered by a left-handed child's hand)
+//   - Ten-frames + structured rows on counting pages (visual subitizing)
+//   - First -> Then -> Star routine strip on every worksheet
+//   - Shape + number + color cues (100% black-and-white printer safe)
+
+(function (global) {
+  'use strict';
+
+  const Strokes = global.ShaneStrokes;
+  const Art = global.ShaneArt;
+
+  const NUMBER_WORDS = ['', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN'];
+
+  // Developmental OT letter orders
+  const LETTER_ORDERS = {
+    shane: ['S', 'H', 'A', 'N', 'E'],
+    hwt: ['F', 'E', 'D', 'P', 'B', 'R', 'N', 'M', 'H', 'K', 'L', 'U', 'V', 'W', 'X', 'Y', 'Z', 'C', 'O', 'Q', 'G', 'S', 'A', 'I', 'T', 'J'],
+    az: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+  };
+
+  // Pick hero illustrations filtered by selected theme toggles (interleaved vehicles & bears!)
+  const HERO_DISPLAY_ORDER = [
+    'monsterTruck',
+    'teddyBear',
+    'schoolBus',
+    'plushPuppy',
+    'raceCar',
+    'bigBear',
+    'pickupTruck',
+    'dumpTruck'
+  ];
+
+  function getActiveHeroes(config) {
+    const themes = config.themes || { monster: true, bus: true, trucks: true, cars: true, bears: true };
+    const ordered = HERO_DISPLAY_ORDER.map((id) => Art.HERO_SVGS[id]).filter(Boolean);
+    const filtered = ordered.filter((h) => themes[h.theme]);
+    return filtered.length > 0 ? filtered : ordered;
+  }
+
+  // Color palette helper (supports Color and B&W Printer Mode)
+  function palette(bw) {
+    if (bw) {
+      return {
+        frame: '#a1a1aa',
+        stripBg: '#f4f4f5',
+        stripBorder: '#52525b',
+        accent: '#18181b',
+        accentSoft: '#e4e4e7',
+        text: '#111827',
+        muted: '#52525b',
+        road: '#d4d4d8',
+        roadEdge: '#a1a1aa',
+        dash: '#3f3f46',
+        dot: '#71717a',
+        ghost: '#e4e4e7',
+        start: '#18181b',
+        stop: '#52525b',
+        starFill: '#ffffff'
+      };
+    }
+    return {
+      frame: '#cbd5e1',
+      stripBg: '#f8fafc',
+      stripBorder: '#94a3b8',
+      accent: '#2563eb',
+      accentSoft: '#dbeafe',
+      text: '#0f172a',
+      muted: '#64748b',
+      road: '#dbe4ee',
+      roadEdge: '#b8c7d9',
+      dash: '#475569',
+      dot: '#94a3b8',
+      ghost: '#e8edf3',
+      start: '#16a34a',
+      stop: '#dc2626',
+      starFill: '#ffffff'
+    };
+  }
+
+  function escapeXML(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Wrap SVG page content inside consistent 800x1040 print frame + First-Then-Star routine strip
+  function wrapSheetSVG(innerContent, opts) {
+    const bw = !!opts.bw;
+    const p = palette(bw);
+    const step1 = opts.step1 || { label: '1. TRACE', icon: 'pencil' };
+    const step2 = opts.step2 || { label: '2. COLOR', icon: 'crayon' };
+    const footer = opts.footer || '';
+    const title = opts.title || '';
+
+    return `
+      <svg class="sheet-svg" viewBox="0 0 800 1040" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <!-- Crisp white page background & calm outer border -->
+        <rect x="0" y="0" width="800" height="1040" fill="#ffffff"/>
+        <rect x="16" y="16" width="768" height="1008" rx="18" fill="#ffffff" stroke="${p.frame}" stroke-width="2"/>
+
+        <!-- TOP VISUAL ROUTINE STRIP: First -> Then -> Reward Star -->
+        <rect x="34" y="30" width="732" height="64" rx="14" fill="${p.stripBg}" stroke="${p.stripBorder}" stroke-width="1.6"/>
+
+        <!-- Step 1 pill -->
+        <rect x="48" y="40" width="176" height="44" rx="10" fill="#ffffff" stroke="${p.stripBorder}" stroke-width="1.5"/>
+        <circle cx="70" cy="62" r="11" fill="#ffffff" stroke="${p.text}" stroke-width="2"/>
+        <g transform="translate(88, 46)">${Art.ROUTINE_ICONS[step1.icon] || Art.ROUTINE_ICONS.pencil}</g>
+        <text x="128" y="68" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="16" fill="${p.text}">${escapeXML(step1.label)}</text>
+
+        <!-- Arrow 1 -->
+        <path d="M 234 62 L 254 62 M 248 55 L 256 62 L 248 69" fill="none" stroke="${p.muted}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Step 2 pill -->
+        <rect x="266" y="40" width="176" height="44" rx="10" fill="#ffffff" stroke="${p.stripBorder}" stroke-width="1.5"/>
+        <circle cx="288" cy="62" r="11" fill="#ffffff" stroke="${p.text}" stroke-width="2"/>
+        <g transform="translate(306, 46)">${Art.ROUTINE_ICONS[step2.icon] || Art.ROUTINE_ICONS.crayon}</g>
+        <text x="346" y="68" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="16" fill="${p.text}">${escapeXML(step2.label)}</text>
+
+        <!-- Arrow 2 -->
+        <path d="M 452 62 L 472 62 M 466 55 L 474 62 L 466 69" fill="none" stroke="${p.muted}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Step 3: Colorable Done Star -->
+        <rect x="484" y="40" width="268" height="44" rx="10" fill="#ffffff" stroke="${p.stripBorder}" stroke-width="1.5"/>
+        <text x="502" y="68" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="16" fill="${p.text}">3. DONE! COLOR STAR</text>
+        <polygon points="${Art.starPoints(722, 62, 18, 7.8)}" fill="${p.starFill}" stroke="${p.text}" stroke-width="2.4" stroke-linejoin="round"/>
+
+        ${title ? `<text x="400" y="124" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="20" letter-spacing="1.2" fill="${p.muted}">${escapeXML(title)}</text>` : ''}
+
+        <!-- MAIN WORKSHEET CONTENT -->
+        ${innerContent}
+
+        <!-- Quiet parent footer -->
+        <text x="40" y="1008" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="11" fill="${p.muted}">${escapeXML(footer)}</text>
+        <text x="760" y="1008" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="11" fill="${p.muted}">${escapeXML(opts.pageTag || '')}</text>
+      </svg>
+    `;
+  }
+
+  // Helper to render a wide-road / faded-cue tracing path (for prewriting & shapes)
+  function renderTracePathSVG(d, opts) {
+    const mode = opts.mode || 'level1';
+    const bw = !!opts.bw;
+    const p = palette(bw);
+    const roadW = opts.roadWidth || 32;
+    const startPt = opts.start;
+    const endPt = opts.end;
+    const angle = opts.angle !== undefined ? opts.angle : 0;
+    const num = opts.num;
+
+    let out = '';
+    if (mode === 'model') {
+      out += `<path d="${d}" fill="none" stroke="${p.text}" stroke-width="${(roadW * 0.48).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    } else if (mode === 'level1') {
+      out += `<path d="${d}" fill="none" stroke="${p.roadEdge}" stroke-width="${roadW + 4}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      out += `<path d="${d}" fill="none" stroke="${p.road}" stroke-width="${roadW}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      out += `<path d="${d}" fill="none" stroke="${p.dash}" stroke-width="3.6" stroke-dasharray="10 11" stroke-linecap="round" stroke-linejoin="round"/>`;
+    } else if (mode === 'level2') {
+      out += `<path d="${d}" fill="none" stroke="${p.ghost}" stroke-width="${(roadW * 0.55).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      out += `<path d="${d}" fill="none" stroke="${p.dash}" stroke-width="4.2" stroke-dasharray="11 11" stroke-linecap="round" stroke-linejoin="round"/>`;
+    } else if (mode === 'level3') {
+      out += `<path d="${d}" fill="none" stroke="${p.dot}" stroke-width="3.8" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/>`;
+    } else {
+      // level4
+      out += `<path d="${d}" fill="none" stroke="${p.ghost}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+
+    // Start marker (green circle + arrow or number — shape + color!)
+    if (startPt) {
+      const [sx, sy] = startPt;
+      const rad = (angle * Math.PI) / 180;
+      if (mode === 'model' || mode === 'level1' || mode === 'level2') {
+        const ax = sx + Math.cos(rad) * 28;
+        const ay = sy + Math.sin(rad) * 28;
+        out += `<g transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${angle.toFixed(1)})">`;
+        out += `<polygon points="10,0 -7,-7 -3,0 -7,7" fill="${p.start}" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>`;
+        out += `</g>`;
+      }
+      out += `<circle cx="${sx}" cy="${sy}" r="13" fill="${p.start}" stroke="#ffffff" stroke-width="2.4"/>`;
+      if (num) {
+        out += `<text x="${sx}" y="${sy + 5}" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="14" fill="#ffffff">${num}</text>`;
+      } else {
+        out += `<g transform="translate(${sx},${sy}) rotate(${angle.toFixed(1)})"><polygon points="5,0 -3.5,-4.5 -3.5,4.5" fill="#ffffff"/></g>`;
+      }
+    }
+
+    // Stop marker (red square / star — shape + color!)
+    if (endPt && opts.showStop !== false) {
+      const [ex, ey] = endPt;
+      out += `<rect x="${ex - 9}" y="${ey - 9}" width="18" height="18" rx="3" fill="${p.stop}" stroke="#ffffff" stroke-width="2"/>`;
+      out += `<rect x="${ex - 3.5}" y="${ey - 3.5}" width="7" height="7" rx="1" fill="#ffffff"/>`;
+    }
+
+    return out;
+  }
+
+  function cueLabel(level) {
+    const map = {
+      level1: 'Level 1 (Wide Road)',
+      level2: 'Level 2 (Bold Dashed)',
+      level3: 'Level 3 (Light Dots)',
+      level4: 'Level 4 (Independent)'
+    };
+    return map[level] || 'Level 1';
+  }
+
+  function formatName(config) {
+    const raw = (config.childName || 'SHANE').trim() || 'SHANE';
+    if (config.nameCase === 'title') {
+      return raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
+    }
+    return raw.toUpperCase();
+  }
+
+  // =========================================================================
+  // 0. PARENT QUICK GUIDE (1-page printable HTML sheet)
+  // =========================================================================
+  function buildParentGuidePage(config) {
+    const name = formatName(config);
+    const bw = !!config.bw;
+
+    // Live mini previews of the 4 cue levels using Shane's first letter
+    const sampleChar = name.charAt(0) || 'S';
+    const levelCards = [
+      { id: 'level1', title: 'Level 1: Wide Road', desc: 'Trace inside the wide gray road. Start on the circle, follow the arrow!' },
+      { id: 'level2', title: 'Level 2: Bold Dashed', desc: 'Follow the bold dashes with the start dot and direction arrow.' },
+      { id: 'level3', title: 'Level 3: Light Dots', desc: 'Light dotted guide with a start dot — he takes over the shape.' },
+      { id: 'level4', title: 'Level 4: Independent', desc: 'Start dot + faint ghost line so he writes confidently on his own.' }
+    ]
+      .map(
+        (lvl) => `
+        <div class="guide-level-card">
+          <svg viewBox="0 0 110 110" class="guide-level-svg">
+            ${Strokes.renderGlyphBoxSVG(sampleChar, { x: 5, y: 5, w: 100, h: 100, mode: lvl.id, bw, showBox: true })}
+          </svg>
+          <div class="guide-level-title">${lvl.title}</div>
+          <div class="guide-level-desc">${lvl.desc}</div>
+        </div>`
+      )
+      .join('');
+
+    return {
+      type: 'html',
+      title: `Parent Quick Guide`,
+      html: `
+        <div class="guide-sheet ${bw ? 'bw-mode' : ''}">
+          <div class="guide-header">
+            <div>
+              <div class="guide-eyebrow">PARENT QUICK GUIDE • PERSONALIZED FOR ${escapeXML(name)}</div>
+              <h1>How to Use ${escapeXML(name)}’s Tracing &amp; Coloring Sheets</h1>
+            </div>
+            <svg viewBox="0 0 320 220" class="guide-hero-art">${Art.HERO_SVGS.monsterTruck.svg}</svg>
+          </div>
+
+          <div class="guide-grid">
+            <div class="guide-box">
+              <h2>Why These Pages Work (Down Syndrome Research)</h2>
+              <ul>
+                <li><strong>Visual learning is a superpower:</strong> Every skill is paired with big, clean visuals and coloring he already loves.</li>
+                <li><strong>Errorless learning builds joy:</strong> Wide gray "tracing roads" let chunky crayons succeed on day one — staying inside the road is a win!</li>
+                <li><strong>One concept per page:</strong> Clean whitespace protects working memory and reduces visual overwhelm.</li>
+                <li><strong>Ten-frames for numbers:</strong> Structured boxes help him <em>see</em> quantities visually instead of losing count.</li>
+                <li><strong>Whole words first:</strong> Tracing meaningful words (his name, TRUCK, BUS, BEAR) builds real sight-word reading.</li>
+              </ul>
+            </div>
+
+            <div class="guide-box guide-lefty">
+              <h2>Left-Handed Setup Tips for ${escapeXML(name)}</h2>
+              <ul>
+                <li><strong>Tilt the paper 20–30° clockwise</strong> (top-right corner angled slightly up). This lets his left hand slide smoothly without hooking his wrist.</li>
+                <li><strong>Shift the page slightly left</strong> of the center of his body.</li>
+                <li><strong>Use chunky crayons or quick-dry thick markers:</strong> Easier for low muscle tone (hypotonia) and prevents left-hand smudging.</li>
+                <li><strong>Top-mounted models:</strong> Every model letter and word sits at the <em>top</em> of the page so his left hand never covers what he is tracing.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="guide-section-title">The 4 Faded-Cue Levels (Start at Level 1!)</div>
+          <div class="guide-levels">${levelCards}</div>
+
+          <div class="guide-bottom">
+            <div class="guide-box">
+              <h2>Daily Routine: Keep It Short &amp; Happy</h2>
+              <p>Point to the strip at the top of each page: <strong>1. Trace → 2. Color → 3. Color the Star!</strong> Start with just <strong>1 or 2 pages</strong> (5–10 minutes of tracing), and let him color for as long as he wants. Always end on a win.</p>
+            </div>
+            <div class="guide-box">
+              <h2>When to Move Up a Level</h2>
+              <p>Stay on <strong>Level 1</strong> for weeks if he is happy — there is no rush! Move to the next level once he traces a shape or letter smoothly <strong>3 times without frustration</strong>. If a page feels hard, drop back one level immediately.</p>
+            </div>
+          </div>
+        </div>
+      `
+    };
+  }
+
+  // =========================================================================
+  // 1. COLORING PAGES (Hero vehicles & bears + optional traceable title word)
+  // =========================================================================
+  function buildColoringPage(hero, config) {
+    const bw = !!config.bw;
+    const p = palette(bw);
+    const mode = config.cueLevel || 'level1';
+
+    let content = `
+      <!-- Giant Coloring Canvas -->
+      <rect x="48" y="120" width="704" height="590" rx="20" fill="#ffffff" stroke="${p.frame}" stroke-width="1.8"/>
+      ${Art.renderIllustrationSVG(hero.id, 68, 138, 664, 554)}
+
+      <!-- Subtle word tracing section at bottom -->
+      <text x="400" y="752" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.4" fill="${p.muted}">TRACE THE WORD</text>
+      ${Strokes.renderWordRowSVG(hero.label, {
+        x: 56,
+        y: 770,
+        w: 688,
+        h: 170,
+        mode,
+        bw,
+        showLines: true,
+        maxScale: 1.35
+      })}
+    `;
+
+    return {
+      type: 'svg',
+      title: `Coloring: ${hero.label}`,
+      svg: wrapSheetSVG(content, {
+        bw,
+        step1: { label: '1. COLOR', icon: 'crayon' },
+        step2: { label: '2. TRACE', icon: 'pencil' },
+        footer: `${formatName(config)}'s Pack • Coloring + Sight Word • ${cueLabel(mode)}`,
+        pageTag: hero.label
+      })
+    };
+  }
+
+  // =========================================================================
+  // 2. PRE-WRITING PATHS (OT Developmental Order)
+  // =========================================================================
+  function buildPrewritingPage(stageId, config) {
+    const bw = !!config.bw;
+    const p = palette(bw);
+    const mode = config.cueLevel || 'level1';
+    let content = '';
+    let stageTitle = '';
+
+    if (stageId === 'vertical') {
+      stageTitle = 'LINES GOING DOWN';
+      const pairs = [
+        { top: 'monsterTruck', bot: 'ramp', label: 'Drive down!' },
+        { top: 'schoolBus', bot: 'school', label: 'Drive down!' },
+        { top: 'raceCar', bot: 'flag', label: 'Drive down!' },
+        { top: 'teddyBear', bot: 'honeyPot', label: 'Slide down!' }
+      ];
+      pairs.forEach((pair, i) => {
+        const cx = 130 + i * 180;
+        content += Art.renderIllustrationSVG(pair.top, cx - 72, 140, 144, 110);
+        content += renderTracePathSVG(`M ${cx} 276 L ${cx} 790`, {
+          mode,
+          bw,
+          roadWidth: 34,
+          start: [cx, 276],
+          end: [cx, 790],
+          angle: 90
+        });
+        content += Art.renderIllustrationSVG(pair.bot, cx - 54, 822, 108, 108);
+      });
+    } else if (stageId === 'horizontal') {
+      stageTitle = 'DRIVE ACROSS THE ROAD';
+      const rows = [
+        { left: 'schoolBus', right: 'school', y: 248 },
+        { left: 'pickupTruck', right: 'garage', y: 528 },
+        { left: 'teddyBear', right: 'bed', y: 808 }
+      ];
+      rows.forEach((row) => {
+        content += Art.renderIllustrationSVG(row.left, 42, row.y - 72, 152, 130);
+        content += renderTracePathSVG(`M 222 ${row.y} L 610 ${row.y}`, {
+          mode,
+          bw,
+          roadWidth: 36,
+          start: [222, row.y],
+          end: [610, row.y],
+          angle: 0
+        });
+        content += Art.renderIllustrationSVG(row.right, 636, row.y - 62, 122, 122);
+      });
+    } else if (stageId === 'circles') {
+      stageTitle = 'TRACE THE BIG WHEELS';
+      // 2 giant circles on top, 2 medium on bottom + monster truck reward
+      const bigCircles = [
+        { cx: 230, cy: 320, r: 122 },
+        { cx: 570, cy: 320, r: 122 }
+      ];
+      bigCircles.forEach((c) => {
+        const d = `M ${c.cx} ${c.cy - c.r} C ${c.cx - c.r * 1.32} ${c.cy - c.r} ${c.cx - c.r * 1.32} ${c.cy + c.r} ${c.cx} ${c.cy + c.r} C ${c.cx + c.r * 1.32} ${c.cy + c.r} ${c.cx + c.r * 1.32} ${c.cy - c.r} ${c.cx} ${c.cy - c.r}`;
+        content += renderTracePathSVG(d, {
+          mode,
+          bw,
+          roadWidth: 32,
+          start: [c.cx, c.cy - c.r],
+          angle: 180,
+          showStop: false
+        });
+        // Inner wheel hub to color!
+        content += `<circle cx="${c.cx}" cy="${c.cy}" r="38" fill="#ffffff" stroke="${p.text}" stroke-width="3.2"/>`;
+        content += `<circle cx="${c.cx}" cy="${c.cy}" r="12" fill="#ffffff" stroke="${p.text}" stroke-width="2.4"/>`;
+      });
+
+      const medCircles = [
+        { cx: 190, cy: 620, r: 84 },
+        { cx: 400, cy: 620, r: 84 },
+        { cx: 610, cy: 620, r: 84 }
+      ];
+      medCircles.forEach((c) => {
+        const d = `M ${c.cx} ${c.cy - c.r} C ${c.cx - c.r * 1.32} ${c.cy - c.r} ${c.cx - c.r * 1.32} ${c.cy + c.r} ${c.cx} ${c.cy + c.r} C ${c.cx + c.r * 1.32} ${c.cy + c.r} ${c.cx + c.r * 1.32} ${c.cy - c.r} ${c.cx} ${c.cy - c.r}`;
+        content += renderTracePathSVG(d, {
+          mode,
+          bw,
+          roadWidth: 26,
+          start: [c.cx, c.cy - c.r],
+          angle: 180,
+          showStop: false
+        });
+      });
+
+      content += `<rect x="190" y="756" width="420" height="218" rx="18" fill="#ffffff" stroke="${p.frame}" stroke-width="1.6"/>`;
+      content += Art.renderIllustrationSVG('monsterTruck', 235, 766, 330, 198);
+    } else if (stageId === 'crosses') {
+      stageTitle = 'TRACE THE CROSS ROADS';
+      const centers = [
+        [230, 310],
+        [570, 310],
+        [230, 610],
+        [570, 610]
+      ];
+      centers.forEach(([cx, cy]) => {
+        content += renderTracePathSVG(`M ${cx} ${cy - 104} L ${cx} ${cy + 104}`, {
+          mode,
+          bw,
+          roadWidth: 32,
+          start: [cx, cy - 104],
+          end: [cx, cy + 104],
+          angle: 90,
+          num: 1
+        });
+        content += renderTracePathSVG(`M ${cx - 104} ${cy} L ${cx + 104} ${cy}`, {
+          mode,
+          bw,
+          roadWidth: 32,
+          start: [cx - 104, cy],
+          end: [cx + 104, cy],
+          angle: 0,
+          num: 2
+        });
+      });
+      content += Art.renderIllustrationSVG('pickupTruck', 240, 760, 320, 210);
+    } else if (stageId === 'squares') {
+      stageTitle = 'TRACE THE BUS WINDOWS';
+      const boxes = [
+        [120, 200, 210],
+        [470, 200, 210],
+        [120, 480, 210],
+        [470, 480, 210]
+      ];
+      boxes.forEach(([x, y, s]) => {
+        const d = `M ${x} ${y} L ${x + s} ${y} L ${x + s} ${y + s} L ${x} ${y + s} Z`;
+        content += renderTracePathSVG(d, {
+          mode,
+          bw,
+          roadWidth: 30,
+          start: [x, y],
+          angle: 0,
+          showStop: false
+        });
+      });
+      content += Art.renderIllustrationSVG('schoolBus', 220, 748, 360, 224);
+    } else if (stageId === 'diagonals') {
+      stageTitle = 'MONSTER TRUCK JUMPS';
+      const rows = [
+        { left: 'monsterTruck', right: 'ramp', y: 260 },
+        { left: 'dumpTruck', right: 'flag', y: 540 },
+        { left: 'raceCar', right: 'trophy', y: 820 }
+      ];
+      rows.forEach((row) => {
+        const y = row.y;
+        const d = `M 214 ${y + 38} L 310 ${y - 46} L 408 ${y + 38} L 506 ${y - 46} L 604 ${y + 38}`;
+        content += Art.renderIllustrationSVG(row.left, 36, y - 66, 152, 130);
+        content += renderTracePathSVG(d, {
+          mode,
+          bw,
+          roadWidth: 32,
+          start: [214, y + 38],
+          end: [604, y + 38],
+          angle: -41
+        });
+        content += Art.renderIllustrationSVG(row.right, 636, y - 60, 122, 122);
+      });
+    } else {
+      // waves
+      stageTitle = 'ROLLING HILLS';
+      const rows = [
+        { left: 'schoolBus', right: 'school', y: 260 },
+        { left: 'raceCar', right: 'flag', y: 540 },
+        { left: 'teddyBear', right: 'honeyPot', y: 820 }
+      ];
+      rows.forEach((row) => {
+        const y = row.y;
+        const d = `M 214 ${y} Q 264 ${y - 78} 314 ${y} T 414 ${y} T 514 ${y} T 614 ${y}`;
+        content += Art.renderIllustrationSVG(row.left, 36, y - 66, 152, 130);
+        content += renderTracePathSVG(d, {
+          mode,
+          bw,
+          roadWidth: 32,
+          start: [214, y],
+          end: [614, y],
+          angle: -54
+        });
+        content += Art.renderIllustrationSVG(row.right, 636, y - 60, 122, 122);
+      });
+    }
+
+    return {
+      type: 'svg',
+      title: `Pre-Writing: ${stageTitle}`,
+      svg: wrapSheetSVG(content, {
+        bw,
+        title: stageTitle,
+        footer: `${formatName(config)}'s Pack • Pre-Writing Paths • ${cueLabel(mode)}`,
+        pageTag: stageTitle
+      })
+    };
+  }
+
+  // =========================================================================
+  // 3. SHAPE PAGES (1 big shape per page + themed coloring buddy)
+  // =========================================================================
+  const SHAPE_DEFS = {
+    CIRCLE: {
+      name: 'CIRCLE',
+      hero: 'monsterTruck',
+      makePath: (cx, cy, r) => ({
+        d: `M ${cx} ${cy - r} C ${cx - r * 1.33} ${cy - r} ${cx - r * 1.33} ${cy + r} ${cx} ${cy + r} C ${cx + r * 1.33} ${cy + r} ${cx + r * 1.33} ${cy - r} ${cx} ${cy - r}`,
+        start: [cx, cy - r],
+        angle: 180
+      })
+    },
+    SQUARE: {
+      name: 'SQUARE',
+      hero: 'schoolBus',
+      makePath: (cx, cy, r) => ({
+        d: `M ${cx - r} ${cy - r} L ${cx + r} ${cy - r} L ${cx + r} ${cy + r} L ${cx - r} ${cy + r} Z`,
+        start: [cx - r, cy - r],
+        angle: 0
+      })
+    },
+    TRIANGLE: {
+      name: 'TRIANGLE',
+      hero: 'dumpTruck',
+      makePath: (cx, cy, r) => ({
+        d: `M ${cx} ${cy - r} L ${cx + r * 1.08} ${cy + r * 0.88} L ${cx - r * 1.08} ${cy + r * 0.88} Z`,
+        start: [cx, cy - r],
+        angle: 60
+      })
+    },
+    RECTANGLE: {
+      name: 'RECTANGLE',
+      hero: 'pickupTruck',
+      makePath: (cx, cy, r) => ({
+        d: `M ${cx - r * 1.28} ${cy - r * 0.78} L ${cx + r * 1.28} ${cy - r * 0.78} L ${cx + r * 1.28} ${cy + r * 0.78} L ${cx - r * 1.28} ${cy + r * 0.78} Z`,
+        start: [cx - r * 1.28, cy - r * 0.78],
+        angle: 0
+      })
+    },
+    STAR: {
+      name: 'STAR',
+      hero: 'teddyBear',
+      makePath: (cx, cy, r) => {
+        const pts = Art.starPoints(cx, cy, r * 1.08, r * 0.48).split(' ');
+        const d = `M ${pts[0].replace(',', ' ')} ` + pts.slice(1).map((pt) => `L ${pt.replace(',', ' ')}`).join(' ') + ' Z';
+        const [sx, sy] = pts[0].split(',').map(Number);
+        return { d, start: [sx, sy], angle: 72 };
+      }
+    }
+  };
+
+  function buildShapePage(shapeKey, config) {
+    const bw = !!config.bw;
+    const p = palette(bw);
+    const mode = config.cueLevel || 'level1';
+    const def = SHAPE_DEFS[shapeKey] || SHAPE_DEFS.CIRCLE;
+
+    const topModel = def.makePath(210, 232, 74);
+    const bigTrace = def.makePath(400, 496, 118);
+    const med1 = def.makePath(215, 766, 78);
+    const med2 = def.makePath(585, 766, 78);
+
+    const content = `
+      <!-- Top-left/center Model Shape (top-mounted for lefties) -->
+      <rect x="48" y="124" width="324" height="216" rx="18" fill="#ffffff" stroke="${p.frame}" stroke-width="1.8"/>
+      ${renderTracePathSVG(topModel.d, { mode: 'model', bw, roadWidth: 20, start: topModel.start, angle: topModel.angle, showStop: false })}
+
+      <!-- Top-right Shape Name + Buddy to Color -->
+      <rect x="392" y="124" width="360" height="216" rx="18" fill="#ffffff" stroke="${p.frame}" stroke-width="1.8"/>
+      <text x="572" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="34" letter-spacing="2" fill="${p.text}">${def.name}</text>
+      ${Art.renderIllustrationSVG(def.hero, 438, 178, 268, 152)}
+
+      <!-- Giant Wide-Road Shape -->
+      ${renderTracePathSVG(bigTrace.d, { mode, bw, roadWidth: 34, start: bigTrace.start, angle: bigTrace.angle, showStop: false })}
+
+      <!-- Two Practice Shapes -->
+      ${renderTracePathSVG(med1.d, { mode, bw, roadWidth: 26, start: med1.start, angle: med1.angle, showStop: false })}
+      ${renderTracePathSVG(med2.d, { mode, bw, roadWidth: 26, start: med2.start, angle: med2.angle, showStop: false })}
+
+      <!-- Bottom shape word trace -->
+      ${Strokes.renderWordRowSVG(def.name, { x: 140, y: 882, w: 520, h: 92, mode, bw, showLines: true, maxScale: 0.9 })}
+    `;
+
+    return {
+      type: 'svg',
+      title: `Shape: ${def.name}`,
+      svg: wrapSheetSVG(content, {
+        bw,
+        footer: `${formatName(config)}'s Pack • Shapes • ${cueLabel(mode)}`,
+        pageTag: def.name
+      })
+    };
+  }
+
+  // =========================================================================
+  // 4. NAME TRACING PAGES (Personalized for SHANE, top-mounted model for lefty!)
+  // =========================================================================
+  function buildNamePage(config, variantIdx) {
+    const bw = !!config.bw;
+    const p = palette(bw);
+    const name = formatName(config);
+    const heroes = getActiveHeroes(config);
+    const buddy = heroes[variantIdx % heroes.length];
+
+    // Row modes: either uniform current cueLevel, or progressive auto-fade across rows!
+    const baseMode = config.cueLevel || 'level1';
+    const rowModes = config.nameAutoFade
+      ? ['level1', 'level2', 'level3']
+      : [baseMode, baseMode, baseMode];
+
+    const content = `
+      <!-- TOP MODEL BANNER (always directly above tracing rows so left hand never covers it!) -->
+      <rect x="44" y="120" width="712" height="162" rx="18" fill="${bw ? '#f4f4f5' : '#f0f9ff'}" stroke="${bw ? '#71717a' : '#93c5fd'}" stroke-width="2"/>
+      <text x="64" y="144" font-family="system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="1.2" fill="${p.muted}">MY NAME MODEL</text>
+      ${Strokes.renderWordRowSVG(name, {
+        x: 56,
+        y: 148,
+        w: 688,
+        h: 126,
+        mode: 'model',
+        bw,
+        showLines: true,
+        maxScale: 1.35
+      })}
+
+      <!-- 3 SPACIOUS TRACING ROWS (generous vertical gap prevents left-hand smudging) -->
+      ${rowModes
+        .map((m, idx) => {
+          const ry = 310 + idx * 158;
+          return `
+            <rect x="44" y="${ry}" width="712" height="138" rx="14" fill="#ffffff" stroke="${p.frame}" stroke-width="1.4"/>
+            ${Strokes.renderWordRowSVG(name, {
+              x: 56,
+              y: ry + 8,
+              w: 688,
+              h: 122,
+              mode: m,
+              bw,
+              showLines: true,
+              maxScale: 1.32
+            })}
+          `;
+        })
+        .join('')}
+
+      <!-- BOTTOM REWARD COLORING BUDDY -->
+      <rect x="44" y="790" width="712" height="190" rx="18" fill="#ffffff" stroke="${p.frame}" stroke-width="1.8"/>
+      <text x="72" y="838" font-family="system-ui, sans-serif" font-weight="900" font-size="22" fill="${p.text}">GREAT JOB, ${escapeXML(name)}!</text>
+      <text x="72" y="870" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="${p.muted}">Now color your ${escapeXML(buddy.label.toLowerCase())}:</text>
+      <polygon points="${Art.starPoints(118, 926, 26, 11)}" fill="#ffffff" stroke="${p.text}" stroke-width="2.6" stroke-linejoin="round"/>
+      <polygon points="${Art.starPoints(184, 926, 26, 11)}" fill="#ffffff" stroke="${p.text}" stroke-width="2.6" stroke-linejoin="round"/>
+      <polygon points="${Art.starPoints(250, 926, 26, 11)}" fill="#ffffff" stroke="${p.text}" stroke-width="2.6" stroke-linejoin="round"/>
+      ${Art.renderIllustrationSVG(buddy.id, 386, 796, 350, 178)}
+    `;
+
+    return {
+      type: 'svg',
+      title: `Name Tracing: ${name}`,
+      svg: wrapSheetSVG(content, {
+        bw,
+        footer: `${name}'s Pack • Name Tracing • ${config.nameAutoFade ? 'Auto-Fade (Levels 1→3)' : cueLabel(baseMode)}`,
+        pageTag: `NAME: ${name}`
+      })
+    };
+  }
+
+  // =========================================================================
+  // 5. LETTER PAGES (1 letter per page, top model + themed art + 6 wide boxes + find-the-letter)
+  // =========================================================================
+  function buildLetterPage(rawLetter, config) {
+    const bw = !!config.bw;
+    const p = palette(bw);
+    const mode = config.cueLevel || 'level1';
+    const upper = rawLetter.toUpperCase();
+    const ch = config.letterCase === 'lower' ? upper.toLowerCase() : upper;
+    const info = Art.LETTER_WORDS[upper] || { word: upper, icon: 'monsterTruck' };
+
+    // Deterministic visual discrimination bubbles (2 matching + 2 visually distinct distractors)
+    const distractorPool = ['O', 'T', 'M', 'B', 'X', 'L', 'S', 'A', 'W', 'C'].filter((d) => d !== upper);
+    const code = upper.charCodeAt(0);
+    const d1 = distractorPool[code % distractorPool.length];
+    const d2 = distractorPool[(code + 3) % distractorPool.length];
+    const bubbleLetters = [
+      ch,
+      config.letterCase === 'lower' ? d1.toLowerCase() : d1,
+      ch,
+      config.letterCase === 'lower' ? d2.toLowerCase() : d2
+    ];
+    // Deterministic rotate so target isn't always in positions 0 & 2
+    const rot = code % 4;
+    const orderedBubbles = bubbleLetters.slice(rot).concat(bubbleLetters.slice(0, rot));
+
+    // 2 rows x 3 generous boxes
+    let grid = '';
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < 3; c++) {
+        const bx = 48 + c * 242;
+        const by = 374 + r * 196;
+        grid += Strokes.renderGlyphBoxSVG(ch, {
+          x: bx,
+          y: by,
+          w: 220,
+          h: 176,
+          mode,
+          bw,
+          maxScale: 1.7
+        });
+      }
+    }
+
+    const content = `
+      <!-- TOP-LEFT/CENTER MODEL LETTER (always above tracing zone for left-handed comfort) -->
+      <rect x="48" y="122" width="330" height="226" rx="18" fill="${bw ? '#f4f4f5' : '#f0f9ff'}" stroke="${bw ? '#71717a' : '#93c5fd'}" stroke-width="2"/>
+      ${Strokes.renderGlyphBoxSVG(ch, {
+        x: 92,
+        y: 136,
+        w: 242,
+        h: 198,
+        mode: 'model',
+        bw,
+        showBox: false,
+        maxScale: 1.85
+      })}
+
+      <!-- TOP-RIGHT MATCHING COLORING ILLUSTRATION -->
+      <rect x="398" y="122" width="354" height="226" rx="18" fill="#ffffff" stroke="${p.frame}" stroke-width="1.8"/>
+      ${Art.renderIllustrationSVG(info.icon, 424, 134, 302, 166)}
+      <text x="575" y="332" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="24" letter-spacing="1.4" fill="${p.text}">${escapeXML(info.word)}</text>
+
+      <!-- MIDDLE TRACING PRACTICE (6 big wide-road boxes) -->
+      ${grid}
+
+      <!-- BOTTOM FIND & COLOR VISUAL DISCRIMINATION STRIP -->
+      <rect x="48" y="782" width="704" height="194" rx="18" fill="#ffffff" stroke="${p.frame}" stroke-width="1.8"/>
+      <text x="400" y="820" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="20" letter-spacing="1" fill="${p.text}">FIND AND COLOR THE  ${escapeXML(ch)} !</text>
+      ${orderedBubbles
+        .map((b, i) => {
+          const cx = 148 + i * 168;
+          const cy = 900;
+          return `
+            <circle cx="${cx}" cy="${cy}" r="58" fill="#ffffff" stroke="${p.text}" stroke-width="3.2"/>
+            <text x="${cx}" y="${cy + 22}" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="62" fill="${p.text}">${escapeXML(b)}</text>
+          `;
+        })
+        .join('')}
+    `;
+
+    return {
+      type: 'svg',
+      title: `Letter ${ch} (${info.word})`,
+      svg: wrapSheetSVG(content, {
+        bw,
+        footer: `${formatName(config)}'s Pack • Letter ${ch} • ${cueLabel(mode)}`,
+        pageTag: `LETTER ${ch}`
+      })
+    };
+  }
+
+  // =========================================================================
+  // 6. NUMBER PAGES 1-10 (Model + TEN-FRAME + Tracing + Structured Count & Color!)
+  // =========================================================================
+  function buildNumberPage(num, config) {
+    const bw = !!config.bw;
+    const p = palette(bw);
+    const mode = config.cueLevel || 'level1';
+    const numStr = String(num);
+    const numWord = NUMBER_WORDS[num] || numStr;
+    const heroes = getActiveHeroes(config);
+    const hero = heroes[(num - 1) % heroes.length];
+
+    // Ten-Frame (2 rows x 5 cols) at top-right: x=374..744, y=170..318
+    let tenFrame = '';
+    const cellS = 68;
+    const tfX = 390;
+    const tfY = 176;
+    for (let i = 0; i < 10; i++) {
+      const col = i % 5;
+      const row = Math.floor(i / 5);
+      const x = tfX + col * cellS;
+      const y = tfY + row * cellS;
+      tenFrame += `<rect x="${x}" y="${y}" width="${cellS}" height="${cellS}" fill="#ffffff" stroke="${p.text}" stroke-width="2.8"/>`;
+      if (i < num) {
+        // Bold colorable dot/circle inside the ten-frame cell
+        tenFrame += `<circle cx="${x + cellS / 2}" cy="${y + cellS / 2}" r="22" fill="${bw ? '#e4e4e7' : '#dbeafe'}" stroke="${p.text}" stroke-width="3"/>`;
+      }
+    }
+
+    // Tracing boxes row (3 big boxes; for 10, 2 wider boxes so both digits have generous space!)
+    let traceRow = '';
+    if (num < 10) {
+      for (let i = 0; i < 3; i++) {
+        traceRow += Strokes.renderGlyphBoxSVG(numStr, {
+          x: 48 + i * 242,
+          y: 374,
+          w: 220,
+          h: 184,
+          mode,
+          bw,
+          maxScale: 1.75
+        });
+      }
+    } else {
+      for (let i = 0; i < 2; i++) {
+        const bx = 48 + i * 364;
+        traceRow += `<rect x="${bx}" y="374" width="340" height="184" rx="14" fill="#ffffff" stroke="${p.frame}" stroke-width="1.8"/>`;
+        traceRow += Strokes.renderWordRowSVG('10', {
+          x: bx + 12,
+          y: 384,
+          w: 316,
+          h: 164,
+          mode,
+          bw,
+          maxScale: 1.65
+        });
+      }
+    }
+
+    // Structured Count & Color objects (rows of up to 5, matching ten-frame structure!)
+    let countArt = '';
+    const rows = num <= 5 ? 1 : 2;
+    const colsTop = Math.min(num, 5);
+    const colsBot = Math.max(0, num - 5);
+    const zoneX = 64;
+    const zoneW = 672;
+    const zoneY = 636;
+    const zoneH = 324;
+
+    if (rows === 1) {
+      const maxSlot = colsTop === 1 ? 430 : colsTop === 2 ? 310 : 220;
+      const slotW = Math.min(maxSlot, zoneW / colsTop);
+      const startX = zoneX + (zoneW - slotW * colsTop) / 2;
+      const itemH = Math.min(zoneH - 20, slotW * 0.78);
+      const itemY = zoneY + (zoneH - itemH) / 2;
+      for (let i = 0; i < colsTop; i++) {
+        countArt += Art.renderIllustrationSVG(hero.id, startX + i * slotW + 6, itemY, slotW - 12, itemH);
+      }
+    } else {
+      const slotW = zoneW / 5;
+      const rowH = zoneH / 2;
+      for (let i = 0; i < 5; i++) {
+        countArt += Art.renderIllustrationSVG(hero.id, zoneX + i * slotW + 4, zoneY + 8, slotW - 8, rowH - 16);
+      }
+      const startX2 = zoneX + (zoneW - slotW * colsBot) / 2;
+      for (let i = 0; i < colsBot; i++) {
+        countArt += Art.renderIllustrationSVG(hero.id, startX2 + i * slotW + 4, zoneY + rowH + 8, slotW - 8, rowH - 16);
+      }
+    }
+
+    const plural = num === 1 ? hero.label : hero.label.endsWith('S') ? hero.label + 'ES' : hero.label + 'S';
+
+    const content = `
+      <!-- TOP-LEFT MODEL NUMBER -->
+      <rect x="48" y="122" width="300" height="226" rx="18" fill="${bw ? '#f4f4f5' : '#f0f9ff'}" stroke="${bw ? '#71717a' : '#93c5fd'}" stroke-width="2"/>
+      ${Strokes.renderWordRowSVG(numStr, {
+        x: 64,
+        y: 132,
+        w: 268,
+        h: 170,
+        mode: 'model',
+        bw,
+        showLines: true,
+        maxScale: 1.65
+      })}
+      <text x="198" y="334" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="24" letter-spacing="2" fill="${p.text}">${numWord}</text>
+
+      <!-- TOP-RIGHT TEN-FRAME (DS Visual Math Scaffolding) -->
+      <rect x="368" y="122" width="384" height="226" rx="18" fill="#ffffff" stroke="${p.frame}" stroke-width="1.8"/>
+      <text x="560" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.2" fill="${p.muted}">COUNT &amp; COLOR ${num}</text>
+      ${tenFrame}
+
+      <!-- MIDDLE TRACING ROW -->
+      ${traceRow}
+
+      <!-- BOTTOM STRUCTURED COUNTING & COLORING ZONE -->
+      <rect x="48" y="582" width="704" height="394" rx="18" fill="#ffffff" stroke="${p.frame}" stroke-width="1.8"/>
+      <text x="400" y="618" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="22" letter-spacing="1" fill="${p.text}">COLOR ${num} ${escapeXML(plural)}!</text>
+      ${countArt}
+    `;
+
+    return {
+      type: 'svg',
+      title: `Number ${num} (${hero.label})`,
+      svg: wrapSheetSVG(content, {
+        bw,
+        footer: `${formatName(config)}'s Pack • Numbers & Ten-Frame • ${cueLabel(mode)}`,
+        pageTag: `NUMBER ${num}`
+      })
+    };
+  }
+
+  // =========================================================================
+  // 7. SIGHT WORD PAGES (Whole-word visual reading + matching picture + trace)
+  // =========================================================================
+  function buildSightWordPage(rawWord, config, idx) {
+    const bw = !!config.bw;
+    const p = palette(bw);
+    const mode = config.cueLevel || 'level1';
+    const clean = rawWord.trim();
+    const upper = clean.toUpperCase();
+    const displayWord = config.wordCase === 'lower' ? clean.toLowerCase() : upper;
+    const iconId = Art.WORD_ICONS[upper] || getActiveHeroes(config)[idx % getActiveHeroes(config).length].id;
+
+    const content = `
+      <!-- TOP MATCHING PICTURE TO COLOR + BOLD MODEL WORD -->
+      <rect x="48" y="122" width="704" height="278" rx="18" fill="#ffffff" stroke="${p.frame}" stroke-width="1.8"/>
+      ${Art.renderIllustrationSVG(iconId, 200, 130, 400, 186)}
+      <line x1="88" y1="324" x2="712" y2="324" stroke="${p.frame}" stroke-width="1.4"/>
+      <text x="400" y="380" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="52" letter-spacing="4" fill="${p.text}">${escapeXML(displayWord)}</text>
+
+      <!-- TWO SPACIOUS WHOLE-WORD TRACING ROWS -->
+      <rect x="48" y="424" width="704" height="168" rx="16" fill="#ffffff" stroke="${p.frame}" stroke-width="1.6"/>
+      ${Strokes.renderWordRowSVG(displayWord, {
+        x: 64,
+        y: 436,
+        w: 672,
+        h: 144,
+        mode,
+        bw,
+        showLines: true,
+        maxScale: 1.4
+      })}
+
+      <rect x="48" y="618" width="704" height="168" rx="16" fill="#ffffff" stroke="${p.frame}" stroke-width="1.6"/>
+      ${Strokes.renderWordRowSVG(displayWord, {
+        x: 64,
+        y: 630,
+        w: 672,
+        h: 144,
+        mode,
+        bw,
+        showLines: true,
+        maxScale: 1.4
+      })}
+
+      <!-- POINT & READ CARD -->
+      <rect x="48" y="814" width="704" height="160" rx="18" fill="${bw ? '#f4f4f5' : '#f0f9ff'}" stroke="${bw ? '#71717a' : '#93c5fd'}" stroke-width="2"/>
+      <text x="84" y="862" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.2" fill="${p.muted}">POINT AND SAY THE WORD OUT LOUD:</text>
+      <text x="84" y="936" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="56" letter-spacing="4" fill="${p.text}">${escapeXML(displayWord)}</text>
+      <polygon points="${Art.starPoints(684, 896, 36, 15)}" fill="#ffffff" stroke="${p.text}" stroke-width="3" stroke-linejoin="round"/>
+    `;
+
+    return {
+      type: 'svg',
+      title: `Sight Word: ${displayWord}`,
+      svg: wrapSheetSVG(content, {
+        bw,
+        footer: `${formatName(config)}'s Pack • Sight Words • ${cueLabel(mode)}`,
+        pageTag: `WORD: ${displayWord}`
+      })
+    };
+  }
+
+  // =========================================================================
+  // PACK BUILDER: Assembles the ordered array of pages from config
+  // =========================================================================
+  function generatePack(config) {
+    const pages = [];
+    const heroes = getActiveHeroes(config);
+
+    // 0. Optional 1-Page Parent Guide
+    if (config.includeParentGuide) {
+      pages.push(buildParentGuidePage(config));
+    }
+
+    // 1. Coloring Pages
+    const colorCount = Math.max(0, Math.min(12, parseInt(config.coloringCount, 10) || 0));
+    for (let i = 0; i < colorCount; i++) {
+      pages.push(buildColoringPage(heroes[i % heroes.length], config));
+    }
+
+    // 2. Pre-Writing Paths (in OT developmental order)
+    const preStages = config.prewritingStages || [];
+    preStages.forEach((stageId) => {
+      pages.push(buildPrewritingPage(stageId, config));
+    });
+
+    // 3. Shapes
+    const shapes = config.shapes || [];
+    shapes.forEach((shapeKey) => {
+      pages.push(buildShapePage(shapeKey, config));
+    });
+
+    // 4. Name Tracing Pages
+    const nameCount = Math.max(0, Math.min(8, parseInt(config.nameCount, 10) || 0));
+    for (let i = 0; i < nameCount; i++) {
+      pages.push(buildNamePage(config, i));
+    }
+
+    // 5. Letters
+    const letters = (config.selectedLetters || []).filter((c) => /^[A-Za-z]$/.test(c));
+    letters.forEach((letter) => {
+      pages.push(buildLetterPage(letter, config));
+    });
+
+    // 6. Numbers 1-10
+    const numbers = (config.selectedNumbers || []).filter((n) => n >= 1 && n <= 10);
+    numbers.forEach((n) => {
+      pages.push(buildNumberPage(n, config));
+    });
+
+    // 7. Sight Words
+    const words = (config.sightWords || '')
+      .split(/[\n,]+/)
+      .map((w) => w.trim())
+      .filter((w) => w.length > 0 && w.length <= 16);
+    words.forEach((w, i) => {
+      pages.push(buildSightWordPage(w, config, i));
+    });
+
+    return pages;
+  }
+
+  // Curated one-click starter presets tailored to Shane!
+  const PRESETS = {
+    week1: {
+      label: 'Week 1 Starter Pack (Recommended)',
+      desc: 'Guaranteed early joy: Parent Guide + Monster Truck & Bear coloring + straight roads + SHANE name pages + S & 1.',
+      config: {
+        includeParentGuide: true,
+        cueLevel: 'level1',
+        nameAutoFade: false,
+        coloringCount: 2,
+        prewritingStages: ['vertical', 'horizontal'],
+        shapes: [],
+        nameCount: 2,
+        selectedLetters: ['S'],
+        selectedNumbers: [1],
+        sightWords: ''
+      }
+    },
+    vehicles: {
+      label: 'Trucks, Buses & Tracing Fun',
+      desc: 'All 5 vehicle coloring pages + vehicle tracing roads + SHANE name practice.',
+      config: {
+        includeParentGuide: false,
+        cueLevel: 'level1',
+        nameAutoFade: false,
+        coloringCount: 4,
+        prewritingStages: ['vertical', 'horizontal', 'circles', 'diagonals'],
+        shapes: ['CIRCLE', 'SQUARE'],
+        nameCount: 2,
+        selectedLetters: [],
+        selectedNumbers: [],
+        sightWords: ''
+      }
+    },
+    nameLetters: {
+      label: 'SHANE Name & Letters',
+      desc: 'Focus on SHANE name pages + the 5 letters in his name (S, H, A, N, E).',
+      config: {
+        includeParentGuide: false,
+        cueLevel: 'level1',
+        nameAutoFade: true,
+        coloringCount: 1,
+        prewritingStages: [],
+        shapes: [],
+        nameCount: 2,
+        selectedLetters: ['S', 'H', 'A', 'N', 'E'],
+        selectedNumbers: [],
+        sightWords: 'SHANE, TRUCK, BUS, BEAR'
+      }
+    },
+    bearsCounting: {
+      label: 'Bears & Counting 1–5',
+      desc: 'Teddy bear & puppy coloring + Numbers 1–5 with ten-frames and structured counting.',
+      config: {
+        includeParentGuide: false,
+        cueLevel: 'level1',
+        nameAutoFade: false,
+        coloringCount: 2,
+        prewritingStages: [],
+        shapes: ['CIRCLE'],
+        nameCount: 1,
+        selectedLetters: [],
+        selectedNumbers: [1, 2, 3, 4, 5],
+        sightWords: ''
+      }
+    },
+    sightWordsPack: {
+      label: 'Favorite Sight Words',
+      desc: 'Whole-word reading & tracing with Shane’s favorite trucks, buses, bears, and family words.',
+      config: {
+        includeParentGuide: false,
+        cueLevel: 'level1',
+        nameAutoFade: false,
+        coloringCount: 0,
+        prewritingStages: [],
+        shapes: [],
+        nameCount: 1,
+        selectedLetters: [],
+        selectedNumbers: [],
+        sightWords: 'SHANE, TRUCK, BUS, CAR, BEAR, PUPPY, MOM, DAD'
+      }
+    }
+  };
+
+  global.ShaneSheets = {
+    LETTER_ORDERS,
+    SHAPE_DEFS,
+    PRESETS,
+    generatePack,
+    formatName,
+    cueLabel
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+/* ===== app.js ===== */
+// Interactive UI controller for Shane's Tracing Sheets.
+// Works 100% offline from a single HTML file (double-click to open in any browser).
+
+(function () {
+  'use strict';
+
+  const Sheets = window.ShaneSheets;
+  const STORAGE_KEY = 'shane_sheets_config_v1';
+
+  const DEFAULT_CONFIG = {
+    activePreset: 'week1',
+    childName: 'SHANE',
+    nameCase: 'upper', // 'upper' | 'title'
+    letterCase: 'upper', // 'upper' | 'lower'
+    wordCase: 'upper', // 'upper' | 'lower'
+    cueLevel: 'level1', // 'level1' | 'level2' | 'level3' | 'level4'
+    nameAutoFade: false,
+    paperSize: 'letter', // 'letter' | 'a4'
+    bw: false,
+    includeParentGuide: true,
+    themes: {
+      monster: true,
+      bus: true,
+      trucks: true,
+      cars: true,
+      bears: true
+    },
+    coloringCount: 2,
+    prewritingStages: ['vertical', 'horizontal'],
+    shapes: [],
+    nameCount: 2,
+    selectedLetters: ['S'],
+    selectedNumbers: [1],
+    sightWords: ''
+  };
+
+  const PREWRITING_OPTIONS = [
+    { id: 'vertical', label: '1. Lines Down (|)' },
+    { id: 'horizontal', label: '2. Lines Across (—)' },
+    { id: 'circles', label: '3. Big Circles (○)' },
+    { id: 'crosses', label: '4. Crosses (+)' },
+    { id: 'squares', label: '5. Squares (□)' },
+    { id: 'diagonals', label: '6. Jumps (/ \\)' },
+    { id: 'waves', label: '7. Waves (~)' }
+  ];
+
+  const SHAPE_OPTIONS = ['CIRCLE', 'SQUARE', 'TRIANGLE', 'RECTANGLE', 'STAR'];
+
+  const THEME_OPTIONS = [
+    { id: 'monster', label: 'Monster Trucks' },
+    { id: 'bus', label: 'School Buses' },
+    { id: 'trucks', label: 'Pickup & Dump Trucks' },
+    { id: 'cars', label: 'Race Cars' },
+    { id: 'bears', label: 'Bears & Stuffed Animals' }
+  ];
+
+  let config = loadConfig();
+
+  function loadConfig() {
+    let base = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        base = Object.assign(base, parsed);
+        base.themes = Object.assign({}, DEFAULT_CONFIG.themes, parsed.themes || {});
+      }
+    } catch (e) {
+      // Ignore storage restrictions
+    }
+
+    // Optional URL params (e.g. ?preset=week1&bw=1) for direct sharing / PDF export
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const presetKey = params.get('preset');
+      if (presetKey && Sheets.PRESETS[presetKey]) {
+        base = Object.assign(base, JSON.parse(JSON.stringify(Sheets.PRESETS[presetKey].config)));
+        base.activePreset = presetKey;
+      }
+      if (params.get('bw') === '1') base.bw = true;
+      if (params.get('paper') === 'a4') base.paperSize = 'a4';
+      if (params.get('cue')) base.cueLevel = params.get('cue');
+    } catch (e) {}
+
+    return base;
+  }
+
+  function saveConfig() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    } catch (e) {}
+  }
+
+  function updatePageSizeCSS() {
+    let styleEl = document.getElementById('dynamic-page-size');
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'dynamic-page-size';
+      document.head.appendChild(styleEl);
+    }
+    const sizeRule = config.paperSize === 'a4' ? 'A4 portrait' : 'letter portrait';
+    styleEl.textContent = `@page { size: ${sizeRule}; margin: 0.35in; }`;
+  }
+
+  function renderSidebar() {
+    // 1. Presets
+    const presetContainer = document.getElementById('preset-list');
+    presetContainer.innerHTML = Object.entries(Sheets.PRESETS)
+      .map(([key, p]) => {
+        const active = config.activePreset === key ? 'active' : '';
+        return `
+          <button type="button" class="preset-btn ${active}" data-preset="${key}">
+            <div class="preset-name">${p.label}</div>
+            <div class="preset-desc">${p.desc}</div>
+          </button>
+        `;
+      })
+      .join('');
+
+    presetContainer.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-preset');
+        const preset = Sheets.PRESETS[key];
+        if (!preset) return;
+        config = Object.assign({}, config, JSON.parse(JSON.stringify(preset.config)), { activePreset: key });
+        saveConfig();
+        renderAll();
+      });
+    });
+
+    // 2. Basic inputs
+    document.getElementById('child-name').value = config.childName;
+    document.getElementById('name-case').value = config.nameCase;
+    document.getElementById('cue-level').value = config.cueLevel;
+    document.getElementById('letter-case').value = config.letterCase;
+    document.getElementById('paper-size').value = config.paperSize;
+    document.getElementById('bw-mode').checked = !!config.bw;
+    document.getElementById('parent-guide').checked = !!config.includeParentGuide;
+    document.getElementById('name-autofade').checked = !!config.nameAutoFade;
+    document.getElementById('coloring-count').textContent = config.coloringCount;
+    document.getElementById('name-count').textContent = config.nameCount;
+    document.getElementById('sight-words').value = config.sightWords;
+
+    // 3. Themes chips
+    const themeWrap = document.getElementById('theme-chips');
+    themeWrap.innerHTML = THEME_OPTIONS.map((t) => {
+      const sel = config.themes[t.id] ? 'selected' : '';
+      return `<button type="button" class="chip ${sel}" data-theme="${t.id}">${t.label}</button>`;
+    }).join('');
+    themeWrap.querySelectorAll('[data-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-theme');
+        config.themes[id] = !config.themes[id];
+        config.activePreset = 'custom';
+        saveConfig();
+        renderAll();
+      });
+    });
+
+    // 4. Prewriting chips
+    const preWrap = document.getElementById('prewriting-chips');
+    preWrap.innerHTML = PREWRITING_OPTIONS.map((opt) => {
+      const sel = config.prewritingStages.includes(opt.id) ? 'selected' : '';
+      return `<button type="button" class="chip ${sel}" data-pre="${opt.id}">${opt.label}</button>`;
+    }).join('');
+    preWrap.querySelectorAll('[data-pre]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-pre');
+        const idx = config.prewritingStages.indexOf(id);
+        if (idx >= 0) config.prewritingStages.splice(idx, 1);
+        else config.prewritingStages.push(id);
+        // Keep OT developmental order
+        const order = PREWRITING_OPTIONS.map((o) => o.id);
+        config.prewritingStages.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+        config.activePreset = 'custom';
+        saveConfig();
+        renderAll();
+      });
+    });
+
+    // 5. Shapes chips
+    const shapeWrap = document.getElementById('shape-chips');
+    shapeWrap.innerHTML = SHAPE_OPTIONS.map((s) => {
+      const sel = config.shapes.includes(s) ? 'selected' : '';
+      return `<button type="button" class="chip ${sel}" data-shape="${s}">${s}</button>`;
+    }).join('');
+    shapeWrap.querySelectorAll('[data-shape]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-shape');
+        const idx = config.shapes.indexOf(id);
+        if (idx >= 0) config.shapes.splice(idx, 1);
+        else config.shapes.push(id);
+        config.activePreset = 'custom';
+        saveConfig();
+        renderAll();
+      });
+    });
+
+    // 6. Letters grid A-Z
+    const letterGrid = document.getElementById('letter-grid');
+    letterGrid.innerHTML = Sheets.LETTER_ORDERS.az
+      .map((L) => {
+        const sel = config.selectedLetters.includes(L) ? 'selected' : '';
+        const disp = config.letterCase === 'lower' ? L.toLowerCase() : L;
+        return `<button type="button" class="mini-btn ${sel}" data-letter="${L}">${disp}</button>`;
+      })
+      .join('');
+    letterGrid.querySelectorAll('[data-letter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const L = btn.getAttribute('data-letter');
+        const idx = config.selectedLetters.indexOf(L);
+        if (idx >= 0) config.selectedLetters.splice(idx, 1);
+        else config.selectedLetters.push(L);
+        config.activePreset = 'custom';
+        saveConfig();
+        renderAll();
+      });
+    });
+
+    // 7. Numbers grid 1-10
+    const numGrid = document.getElementById('number-grid');
+    numGrid.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      .map((n) => {
+        const sel = config.selectedNumbers.includes(n) ? 'selected' : '';
+        return `<button type="button" class="mini-btn ${sel}" data-num="${n}">${n}</button>`;
+      })
+      .join('');
+    numGrid.querySelectorAll('[data-num]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const n = parseInt(btn.getAttribute('data-num'), 10);
+        const idx = config.selectedNumbers.indexOf(n);
+        if (idx >= 0) config.selectedNumbers.splice(idx, 1);
+        else config.selectedNumbers.push(n);
+        config.selectedNumbers.sort((a, b) => a - b);
+        config.activePreset = 'custom';
+        saveConfig();
+        renderAll();
+      });
+    });
+  }
+
+  function renderPreview() {
+    updatePageSizeCSS();
+    const pages = Sheets.generatePack(config);
+    const stack = document.getElementById('sheets-stack');
+    const countLabel = document.getElementById('page-count-label');
+    const modeLabel = document.getElementById('cue-summary-label');
+
+    countLabel.textContent = `${pages.length} ${pages.length === 1 ? 'page' : 'pages'}`;
+    modeLabel.textContent = Sheets.cueLabel(config.cueLevel);
+
+    if (pages.length === 0) {
+      stack.innerHTML = `
+        <div class="empty-state">
+          <h3>No pages selected yet</h3>
+          <p>Pick a starter pack on the left, or choose coloring pages, paths, name sheets, letters, numbers, or sight words.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const paperClass = config.paperSize === 'a4' ? 'a4' : '';
+    stack.innerHTML = pages
+      .map((page, i) => {
+        const body = page.type === 'html' ? page.html : page.svg;
+        return `
+          <div class="sheet-wrapper">
+            <div class="sheet-caption">
+              <span>Page ${i + 1} — ${page.title}</span>
+              <span>${config.paperSize === 'a4' ? 'A4' : 'US Letter'}</span>
+            </div>
+            <div class="sheet ${paperClass}">${body}</div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function renderAll() {
+    renderSidebar();
+    renderPreview();
+  }
+
+  function wireStaticEvents() {
+    document.getElementById('print-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('child-name').addEventListener('input', (e) => {
+      config.childName = e.target.value;
+      saveConfig();
+      renderPreview();
+    });
+
+    document.getElementById('name-case').addEventListener('change', (e) => {
+      config.nameCase = e.target.value;
+      saveConfig();
+      renderPreview();
+    });
+
+    document.getElementById('cue-level').addEventListener('change', (e) => {
+      config.cueLevel = e.target.value;
+      saveConfig();
+      renderPreview();
+    });
+
+    document.getElementById('letter-case').addEventListener('change', (e) => {
+      config.letterCase = e.target.value;
+      saveConfig();
+      renderAll();
+    });
+
+    document.getElementById('paper-size').addEventListener('change', (e) => {
+      config.paperSize = e.target.value;
+      saveConfig();
+      renderPreview();
+    });
+
+    document.getElementById('bw-mode').addEventListener('change', (e) => {
+      config.bw = e.target.checked;
+      saveConfig();
+      renderPreview();
+    });
+
+    document.getElementById('parent-guide').addEventListener('change', (e) => {
+      config.includeParentGuide = e.target.checked;
+      saveConfig();
+      renderPreview();
+    });
+
+    document.getElementById('name-autofade').addEventListener('change', (e) => {
+      config.nameAutoFade = e.target.checked;
+      saveConfig();
+      renderPreview();
+    });
+
+    document.getElementById('sight-words').addEventListener('input', (e) => {
+      config.sightWords = e.target.value;
+      config.activePreset = 'custom';
+      saveConfig();
+      renderPreview();
+    });
+
+    // Stepper buttons
+    document.getElementById('coloring-minus').addEventListener('click', () => {
+      config.coloringCount = Math.max(0, config.coloringCount - 1);
+      config.activePreset = 'custom';
+      saveConfig();
+      renderAll();
+    });
+    document.getElementById('coloring-plus').addEventListener('click', () => {
+      config.coloringCount = Math.min(12, config.coloringCount + 1);
+      config.activePreset = 'custom';
+      saveConfig();
+      renderAll();
+    });
+    document.getElementById('name-minus').addEventListener('click', () => {
+      config.nameCount = Math.max(0, config.nameCount - 1);
+      config.activePreset = 'custom';
+      saveConfig();
+      renderAll();
+    });
+    document.getElementById('name-plus').addEventListener('click', () => {
+      config.nameCount = Math.min(8, config.nameCount + 1);
+      config.activePreset = 'custom';
+      saveConfig();
+      renderAll();
+    });
+
+    // Quick letter selectors
+    document.getElementById('letters-shane').addEventListener('click', () => {
+      const nameLetters = Array.from(
+        new Set(
+          (config.childName || 'SHANE')
+            .toUpperCase()
+            .replace(/[^A-Z]/g, '')
+            .split('')
+        )
+      );
+      config.selectedLetters = nameLetters.length ? nameLetters : ['S', 'H', 'A', 'N', 'E'];
+      config.activePreset = 'custom';
+      saveConfig();
+      renderAll();
+    });
+    document.getElementById('letters-straight').addEventListener('click', () => {
+      // Easy straight-line OT starter capitals
+      config.selectedLetters = ['L', 'F', 'E', 'H', 'T', 'I'];
+      config.activePreset = 'custom';
+      saveConfig();
+      renderAll();
+    });
+    document.getElementById('letters-clear').addEventListener('click', () => {
+      config.selectedLetters = [];
+      config.activePreset = 'custom';
+      saveConfig();
+      renderAll();
+    });
+
+    // Quick number selectors
+    document.getElementById('nums-1-5').addEventListener('click', () => {
+      config.selectedNumbers = [1, 2, 3, 4, 5];
+      config.activePreset = 'custom';
+      saveConfig();
+      renderAll();
+    });
+    document.getElementById('nums-1-10').addEventListener('click', () => {
+      config.selectedNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      config.activePreset = 'custom';
+      saveConfig();
+      renderAll();
+    });
+    document.getElementById('nums-clear').addEventListener('click', () => {
+      config.selectedNumbers = [];
+      config.activePreset = 'custom';
+      saveConfig();
+      renderAll();
+    });
+
+    // Sight word quick buttons
+    document.getElementById('words-favorites').addEventListener('click', () => {
+      config.sightWords = 'SHANE, TRUCK, BUS, CAR, BEAR, PUPPY';
+      config.activePreset = 'custom';
+      saveConfig();
+      renderAll();
+    });
+    document.getElementById('words-family').addEventListener('click', () => {
+      config.sightWords = 'MOM, DAD, GO, STOP, BIG, PLAY';
+      config.activePreset = 'custom';
+      saveConfig();
+      renderAll();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    wireStaticEvents();
+    renderAll();
+  });
+})();
+
+</script>
+</body>
+</html>
