@@ -4,6 +4,8 @@ A zero-dependency, offline-capable web app that generates research-backed printa
 
 **Live App:** https://rednaxelaxiii.github.io/tracing-sheets/
 
+![Sample printable worksheets: Monster Truck coloring + sight word, Auto-Fade SHANE name tracing, and Number 3 with ten-frame and school buses](docs/worksheets-showcase.png)
+
 ---
 
 ## Why This Exists
@@ -33,6 +35,10 @@ Most printable tracing worksheets are built for neurotypical fine-motor timeline
 - **1-Page Printable Parent Quick Guide** — live visual key of all 4 cue levels, session pacing tips, and left-handed setup guidance.
 - **Instant Ready-to-Print PDF Packs** — 6 pre-rendered starter packs in `packs/` for one-tap printing on phones and tablets.
 - **Zero Install / Single-File Portable Build** — bundles into one self-contained `shane-sheets.html` / `index.html` (~130 KB) that runs completely offline in any browser.
+
+### Interactive Generator UI
+
+![Interactive worksheet generator studio showing starter packs, cue level controls, and live printable preview](docs/app-preview.png)
 
 ---
 
